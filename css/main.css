@@ -176,6 +176,12 @@ body::after {
 }
 
 /* ---------- links（碳纖維按鈕） ---------- */
+/* 卡片會從畫面左右兩側外飛入；夾住水平溢出，否則從右側飛時會撐出水平捲軸。
+   clip 不建立捲動容器，優先使用；hidden 是舊瀏覽器的退路 */
+#links {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
 #link-list {
   list-style: none;
   padding: 0;

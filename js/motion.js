@@ -13,6 +13,25 @@
   if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
   const mm = gsap.matchMedia();
+  const CARD_STAGGER = 0.07;
+
+  /* 連結卡飛入的參數（開場與帶聲重播共用，手感才會一致）
+     每張卡隨機決定從左或從右水平飛入，退到自己完全出畫面為止 */
+  function cardFlyInVars(delay) {
+    return {
+      x: function (i, target) {
+        var r = target.getBoundingClientRect();
+        return Math.random() < 0.5
+          ? -(r.right + 40)
+          : (window.innerWidth - r.left + 40);
+      },
+      autoAlpha: 0,
+      duration: 0.7,
+      ease: 'power3.out',
+      stagger: CARD_STAGGER,
+      delay: delay || 0
+    };
+  }
 
   /* ---- Context A：reduced motion，什麼都不做（CSS 端另有保險） ---- */
   mm.add('(prefers-reduced-motion: reduce)', function () {});
@@ -41,8 +60,9 @@
       .from('.name', { y: 12, autoAlpha: 0, duration: 0.45 }, 0.6)
       .from('.tagline', { autoAlpha: 0, duration: 0.4 }, 0.75)
       .from('.bio', { y: 8, autoAlpha: 0, duration: 0.4 }, 0.85)
-      // 連結按鈕 stagger 進場
-      .from('#link-list li', { y: 16, autoAlpha: 0, duration: 0.4, stagger: 0.07 }, 0.9)
+      // 連結按鈕：一張張從螢幕左邊界外飛入就定位
+      // x 用函式算，讓每張卡不管在哪都退到自己右緣出畫面為止
+      .from('#link-list li', cardFlyInVars(), 0.9)
       // 微註記閃爍進場
       .from('.hud-bar__id, .hud-bar__status, #spec', {
         keyframes: [
@@ -59,7 +79,41 @@
       { y: -160, opacity: 0.5 },
       { y: function () { return window.innerHeight + 160; }, duration: 2.4, ease: 'none' });
 
+    /* 開場飛入不能出聲（瀏覽器擋沒互動過的音訊），
+       所以首次使用者手勢時解鎖音訊、帶著傳送音效重播一次飛入。
+       解鎖失敗（例如 wheel 不算 user activation）就留著監聽等下一次手勢。 */
+    const GESTURES = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+    let soundDone = false;
+
+    function detachGestures() {
+      GESTURES.forEach(function (n) { window.removeEventListener(n, onGesture, true); });
+    }
+
+    function replayWithSound() {
+      const cards = document.querySelectorAll('#link-list li');
+      if (!cards.length) return;
+      const lead = LudensAudio.teleport();
+      gsap.killTweensOf(cards);
+      gsap.from(cards, cardFlyInVars(lead));
+    }
+
+    function onGesture() {
+      if (soundDone || !window.LudensAudio) return;
+      LudensAudio.unlock().then(function () {
+        if (soundDone) return;
+        soundDone = true;
+        detachGestures();
+        if (boot.progress() < 1) boot.eventCallback('onComplete', replayWithSound);
+        else replayWithSound();
+      }).catch(function () { /* 還沒拿到 user activation，等下一次手勢 */ });
+    }
+
+    GESTURES.forEach(function (n) {
+      window.addEventListener(n, onGesture, { capture: true, passive: true });
+    });
+
     return function () {
+      detachGestures();
       boot.kill();
       idle.kill();
     };
