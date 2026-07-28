@@ -12,7 +12,7 @@
   'use strict';
 
   var OWNER = 'terrgff8';
-  var REPO = 'ludens-card';
+  var REPO = 'LinkTree';
   var API = 'https://api.github.com';
   var KDF_ITER = 1000000;
   var ICON_KEYS = ['github', 'x', 'instagram', 'youtube', 'mail', 'globe', 'file', 'link'];
@@ -564,7 +564,7 @@
             throw new Error('token 字串無效（HTTP 401）— 不是過不過期的問題：通常是「沒複製完整」。回 GitHub 重新產生，按複製鈕拿到 github_pat_ 開頭的整串再貼上（前後不能少字、不能多空格）');
           }
           if (r.status === 404) {
-            throw new Error('token 摸不到 ludens-card（HTTP 404）— 建立時 Repository access 必須選「Only select repositories」並勾 ludens-card。另外確認你用的是 Fine-grained 頁面建的（settings/personal-access-tokens/new），不是舊版 tokens 頁');
+            throw new Error('token 摸不到 LinkTree（HTTP 404）— 建立時 Repository access 必須選「Only select repositories」並勾 LinkTree。另外確認你用的是 Fine-grained 頁面建的（settings/personal-access-tokens/new），不是舊版 tokens 頁');
           }
           if (!r.ok) {
             return r.json().catch(function () { return {}; }).then(function (j) {
