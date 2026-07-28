@@ -13,7 +13,7 @@
   if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
   const mm = gsap.matchMedia();
-  const CARD_STAGGER = 0.07;
+  const CARD_STAGGER = 0.035;
 
   /* 連結卡飛入的參數（開場與帶聲重播共用，手感才會一致）
      每張卡隨機決定從左或從右水平飛入，退到自己完全出畫面為止 */
@@ -26,8 +26,8 @@
           : (window.innerWidth - r.left + 40);
       },
       autoAlpha: 0,
-      duration: 0.7,
-      ease: 'power3.out',
+      duration: 0.36,
+      ease: 'expo.out', // 前段極快、尾段硬煞住 —— 參考片就是這種減速曲線
       stagger: CARD_STAGGER,
       delay: delay || 0
     };

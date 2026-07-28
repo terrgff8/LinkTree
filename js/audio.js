@@ -35,63 +35,71 @@ window.LudensAudio = (function () {
     return gain;
   }
 
-  /* 單發傳送音 — 唯一的合成邏輯，線上播放與離線算繪共用
-     ac: AudioContext 或 OfflineAudioContext；at: 絕對時間；i: 第幾張卡（微調音高） */
-  function voice(ac, dest, noise, at, i) {
-    var detune = 1 + (i % 4) * 0.06;
+  /* 單發風切音 — 唯一的合成邏輯，線上播放與離線算繪共用
+     頻譜照參考片實測配比：120–300Hz 為主體（約 2/3），40–120Hz 撐重量，
+     300–700Hz 只在起音出現，700Hz 以上幾乎不給 —— 所以是「風」不是「電子嗶」。
+     ac: AudioContext 或 OfflineAudioContext；at: 絕對時間 */
+  function voice(ac, dest, noise, at) {
+    // 主體：白噪過 bandpass，中心頻率 340→110Hz 下掃（參考片重心 290→95Hz）
+    // Q 與各層增益是用參考片頻譜掃參數配出來的：實測 23/64/12/1 對參考 23/67/8/1
+    var body = ac.createBufferSource();
+    body.buffer = noise;
 
-    // 低頻主體：下掃 sine
-    var osc = ac.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(124 * detune, at);
-    osc.frequency.exponentialRampToValueAtTime(38, at + 0.42);
+    var bp = ac.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.Q.value = 2.4;
+    bp.frequency.setValueAtTime(340, at);
+    bp.frequency.exponentialRampToValueAtTime(110, at + 0.32);
 
-    var g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, at);
-    g.gain.exponentialRampToValueAtTime(0.9, at + 0.025);
-    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.55);
+    var bg = ac.createGain();
+    bg.gain.setValueAtTime(0.0001, at);
+    bg.gain.exponentialRampToValueAtTime(11, at + 0.045);
+    bg.gain.exponentialRampToValueAtTime(3.3, at + 0.16); // 兩段式衰減：先急落再留尾
+    bg.gain.exponentialRampToValueAtTime(0.0001, at + 0.4);
 
-    osc.connect(g);
-    g.connect(dest);
-    osc.start(at);
-    osc.stop(at + 0.6);
+    body.connect(bp);
+    bp.connect(bg);
+    bg.connect(dest);
+    body.start(at);
+    body.stop(at + 0.45);
 
-    // 中頻起振層：手機喇叭推不出 200Hz 以下，沒這層等於整個音效消失
-    var mid = ac.createOscillator();
-    mid.type = 'triangle';
-    mid.frequency.setValueAtTime(560 * detune, at);
-    mid.frequency.exponentialRampToValueAtTime(150, at + 0.14);
+    // 起音空氣層：只有前 0.15 秒的 300–700Hz，讓手機喇叭也帶得動
+    var air = ac.createBufferSource();
+    air.buffer = noise;
 
-    var mg = ac.createGain();
-    mg.gain.setValueAtTime(0.0001, at);
-    mg.gain.exponentialRampToValueAtTime(0.34, at + 0.012);
-    mg.gain.exponentialRampToValueAtTime(0.0001, at + 0.22);
+    var ap = ac.createBiquadFilter();
+    ap.type = 'bandpass';
+    ap.Q.value = 1.4;
+    ap.frequency.setValueAtTime(620, at);
+    ap.frequency.exponentialRampToValueAtTime(300, at + 0.12);
 
-    mid.connect(mg);
-    mg.connect(dest);
-    mid.start(at);
-    mid.stop(at + 0.25);
+    var ag = ac.createGain();
+    ag.gain.setValueAtTime(0.0001, at);
+    ag.gain.exponentialRampToValueAtTime(0.25, at + 0.02);
+    ag.gain.exponentialRampToValueAtTime(0.0001, at + 0.16);
 
-    // 空氣感：白噪過 lowpass，起點留在中頻才有「咻」的質感
-    var src = ac.createBufferSource();
-    src.buffer = noise;
+    air.connect(ap);
+    ap.connect(ag);
+    ag.connect(dest);
+    air.start(at);
+    air.stop(at + 0.18);
 
-    var lp = ac.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.Q.value = 4;
-    lp.frequency.setValueAtTime(2600, at);
-    lp.frequency.exponentialRampToValueAtTime(160, at + 0.35);
+    // 重量：低頻 sine 下掃，佔約兩成能量（參考片 40–120Hz 就是 23%）
+    var sub = ac.createOscillator();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(105, at);
+    sub.frequency.exponentialRampToValueAtTime(52, at + 0.3);
 
-    var ng = ac.createGain();
-    ng.gain.setValueAtTime(0.0001, at);
-    ng.gain.exponentialRampToValueAtTime(0.42, at + 0.015);
-    ng.gain.exponentialRampToValueAtTime(0.0001, at + 0.4);
+    var sg = ac.createGain();
+    sg.gain.setValueAtTime(0.0001, at);
+    sg.gain.exponentialRampToValueAtTime(0.32, at + 0.035);
+    sg.gain.exponentialRampToValueAtTime(0.096, at + 0.18);
+    sg.gain.exponentialRampToValueAtTime(0.0001, at + 0.4);
 
-    src.connect(lp);
-    lp.connect(ng);
-    ng.connect(dest);
-    src.start(at);
-    src.stop(at + 0.45);
+    sub.connect(sg);
+    sg.connect(dest);
+    sub.start(at);
+    sub.stop(at + 0.44);
   }
 
   /* 必須從使用者手勢事件裡呼叫，否則 resume() 不會成功 */
@@ -114,8 +122,8 @@ window.LudensAudio = (function () {
   /* 整段飛入只響這一發；回傳相對現在的延遲（給動畫對時用） */
   function teleport() {
     if (!ctx || ctx.state !== 'running') return 0;
-    var lead = 0.06; // 給排程一點餘裕，避免起音被截掉
-    voice(ctx, master, noiseBuf, ctx.currentTime + lead, 0);
+    var lead = 0.05; // 給排程一點餘裕，避免起音被截掉
+    voice(ctx, master, noiseBuf, ctx.currentTime + lead);
     return lead;
   }
 
@@ -125,7 +133,7 @@ window.LudensAudio = (function () {
     var off = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, Math.ceil(rate * seconds), rate);
     var bus = buildBus(off);
     var noise = buildNoise(off);
-    for (var i = 0; i < n; i++) voice(off, bus, noise, 0.05 + i * each, i);
+    for (var i = 0; i < n; i++) voice(off, bus, noise, 0.05 + i * each);
     return off.startRendering();
   }
 
