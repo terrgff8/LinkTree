@@ -43,7 +43,7 @@ Linktree 式個人名片＋落地頁。純靜態 HTML/CSS/JS，無框架、無�
 
 ### 音效來源
 
-`assets/whoosh.mp3` 剪自 OpenGameArt「[Wierd Whooshes](https://opengameart.org/content/wierd-whooshes)」（作者 bosslevelaudio），以 **CC0** 授權取用（該投稿同時提供多種授權，CC0 為其中之一，不要求標註）。本檔已裁切、正規化並加淡出。
+`assets/whoosh.mp3` 剪自 OpenGameArt「[Wierd Whooshes](https://opengameart.org/content/wierd-whooshes)」（作者 bosslevelaudio），以 **CC0** 授權取用（該投稿同時提供多種授權，CC0 為其中之一，不要求標註）。本檔經裁切、降 3 個半音（維持原長度）、低頻 +4dB / 高頻 −3dB、正規化與淡出處理。
 
 ## 換文案／頭像
 
