@@ -13,6 +13,20 @@ window.LudensAudio = (function () {
   var master = null;
   var noiseBuf = null;
 
+  /* 主音源是 assets/whoosh.mp3（CC0，OpenGameArt「Wierd Whooshes」/ bosslevelaudio）。
+     下面的 voice() 合成音是抓不到檔或解不了碼時的備援。 */
+  var SAMPLE_URL = 'assets/whoosh.mp3';
+  var SAMPLE_GAIN = 3.2; // 對齊合成音的輸出音量，實測校正
+  var sampleBuf = null;
+  var sampleBytes = null;
+
+  // 檔案很小（~7KB），開頁就先抓；解碼要等 AudioContext，留到 unlock()
+  if (window.fetch) {
+    sampleBytes = fetch(SAMPLE_URL, { cache: 'force-cache' })
+      .then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+      .catch(function () { return null; });
+  }
+
   function buildNoise(ac) {
     var len = Math.floor(ac.sampleRate * 0.8);
     var buf = ac.createBuffer(1, len, ac.sampleRate);
@@ -102,6 +116,30 @@ window.LudensAudio = (function () {
     sub.stop(at + 0.44);
   }
 
+  /* 播一次音檔；沒有音檔就退回合成音 */
+  function play(ac, dest, noise, at) {
+    if (!sampleBuf) { voice(ac, dest, noise, at); return; }
+    var src = ac.createBufferSource();
+    src.buffer = sampleBuf;
+    var g = ac.createGain();
+    g.gain.value = SAMPLE_GAIN;
+    src.connect(g);
+    g.connect(dest);
+    src.start(at);
+  }
+
+  /* 音檔解碼：失敗不算錯誤，只是退回合成音 */
+  function decodeSample() {
+    if (sampleBuf || !sampleBytes) return Promise.resolve();
+    return sampleBytes.then(function (bytes) {
+      if (!bytes) return;
+      return new Promise(function (resolve) {
+        // 舊 Safari 只有 callback 版 decodeAudioData，故不用 await 形式
+        ctx.decodeAudioData(bytes.slice(0), function (buf) { sampleBuf = buf; resolve(); }, function () { resolve(); });
+      });
+    }).catch(function () {});
+  }
+
   /* 必須從使用者手勢事件裡呼叫，否則 resume() 不會成功 */
   function unlock() {
     if (!AC) return Promise.reject(new Error('no-webaudio'));
@@ -115,25 +153,25 @@ window.LudensAudio = (function () {
     var p = ctx.state === 'suspended' ? ctx.resume() : Promise.resolve();
     return p.then(function () {
       if (ctx.state !== 'running') throw new Error('audio-blocked');
-      return true;
-    });
+      return decodeSample();
+    }).then(function () { return true; });
   }
 
   /* 整段飛入只響這一發；回傳相對現在的延遲（給動畫對時用） */
   function teleport() {
     if (!ctx || ctx.state !== 'running') return 0;
     var lead = 0.05; // 給排程一點餘裕，避免起音被截掉
-    voice(ctx, master, noiseBuf, ctx.currentTime + lead);
+    play(ctx, master, noiseBuf, ctx.currentTime + lead);
     return lead;
   }
 
-  /* 測試探針：用同一份 voice() 離線算繪，回傳 AudioBuffer（無副作用、不出聲） */
+  /* 測試探針：離線算繪實際會播的音源，回傳 AudioBuffer（無副作用、不出聲） */
   function renderOffline(n, each, seconds) {
     var rate = 44100;
     var off = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, Math.ceil(rate * seconds), rate);
     var bus = buildBus(off);
     var noise = buildNoise(off);
-    for (var i = 0; i < n; i++) voice(off, bus, noise, 0.05 + i * each);
+    for (var i = 0; i < n; i++) play(off, bus, noise, 0.05 + i * each);
     return off.startRendering();
   }
 
@@ -141,6 +179,7 @@ window.LudensAudio = (function () {
     unlock: unlock,
     teleport: teleport,
     renderOffline: renderOffline,
+    usingSample: function () { return !!sampleBuf; },
     isRunning: function () { return !!ctx && ctx.state === 'running'; }
   };
 })();
