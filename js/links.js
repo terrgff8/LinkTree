@@ -5,14 +5,14 @@ const LINKS = [
     "sublabel": "領養貓貓請先填這張問卷唷",
     "url": "https://forms.gle/Lx4o5F7QXfkL8edW9",
     "icon": "link",
-    "highlight": false
+    "highlight": true
   },
   {
     "label": "網站製作/落地頁/網頁客製化",
     "sublabel": "歡迎這邊填寫需求",
     "url": "https://terrgff8.github.io/brief/",
     "icon": "link",
-    "highlight": true
+    "highlight": false
   },
   {
     "label": "Line個人助理",
