@@ -9,8 +9,8 @@ const LINKS = [
   },
   {
     "label": "網站製作/落地頁/網頁客製化",
-    "sublabel": "歡迎這邊填寫需求",
-    "url": "https://terrgff8.github.io/brief/",
+    "sublabel": "網頁需求請來這邊~",
+    "url": "https://terrgff8.github.io/",
     "icon": "link",
     "highlight": false
   },
