@@ -15,7 +15,7 @@
   const mm = gsap.matchMedia();
   const CARD_STAGGER = 0.035;
 
-  /* 連結卡飛入的參數（開場與帶聲重播共用，手感才會一致）
+  /* 連結卡飛入的參數 —— 只在開場序列用一次
      每張卡隨機決定從左或從右水平飛入，退到自己完全出畫面為止 */
   function cardFlyInVars(delay) {
     return {
@@ -79,41 +79,13 @@
       { y: -160, opacity: 0.5 },
       { y: function () { return window.innerHeight + 160; }, duration: 2.4, ease: 'none' });
 
-    /* 開場飛入不能出聲（瀏覽器擋沒互動過的音訊），
-       所以首次使用者手勢時解鎖音訊、帶著傳送音效重播一次飛入。
-       解鎖失敗（例如 wheel 不算 user activation）就留著監聽等下一次手勢。 */
-    const GESTURES = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
-    let soundDone = false;
-
-    function detachGestures() {
-      GESTURES.forEach(function (n) { window.removeEventListener(n, onGesture, true); });
-    }
-
-    function replayWithSound() {
-      const cards = document.querySelectorAll('#link-list li');
-      if (!cards.length) return;
-      const lead = LudensAudio.teleport();
-      gsap.killTweensOf(cards);
-      gsap.from(cards, cardFlyInVars(lead));
-    }
-
-    function onGesture() {
-      if (soundDone || !window.LudensAudio) return;
-      LudensAudio.unlock().then(function () {
-        if (soundDone) return;
-        soundDone = true;
-        detachGestures();
-        if (boot.progress() < 1) boot.eventCallback('onComplete', replayWithSound);
-        else replayWithSound();
-      }).catch(function () { /* 還沒拿到 user activation，等下一次手勢 */ });
-    }
-
-    GESTURES.forEach(function (n) {
-      window.addEventListener(n, onGesture, { capture: true, passive: true });
-    });
+    /* 這裡原本掛了一組全域 pointerdown/touchstart 監聽，
+       在首次手勢時解鎖音訊並「帶著音效重播一次卡片飛入」。
+       副作用是使用者第一次點連結時，卡片會在 pointerdown 當下被
+       gsap.from 瞬間移出畫面，click 因此不成立 —— 也就是「第一下沒反應、
+       要點第二下」。音效已整組移除，這段監聽一併拿掉。 */
 
     return function () {
-      detachGestures();
       boot.kill();
       idle.kill();
     };

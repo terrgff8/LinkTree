@@ -34,16 +34,17 @@ Linktree 式個人名片＋落地頁。純靜態 HTML/CSS/JS，無框架、無�
 - `icon` 打錯或留空自動用預設鏈結圖示
 - `mailto:` / `tel:` 連結不會開新分頁
 
-## 動效與音效
+## 動效
 
 - 連結卡開場從左右隨機一側水平飛入（`js/motion.js` 的 `cardFlyInVars()`：0.36s、`expo.out`、間隔 0.035s）
-- 瀏覽器禁止使用者互動前播聲音，所以開場飛入是靜音的；**首次點擊／按鍵**會解鎖音訊並帶著風切音重播一次飛入
-- 音效檔：`assets/whoosh.mp3`（7.4 KB）。載入或解碼失敗時，`js/audio.js` 會自動改用內建的 Web Audio 合成音，畫面行為不變
-- `prefers-reduced-motion: reduce` 時全部關閉（不動畫也不出聲）
+- 全站**無音效**
+- `prefers-reduced-motion: reduce` 時動畫全部關閉
 
-### 音效來源
+### 已移除：音效與「首次手勢重播」
 
-`assets/whoosh.mp3` 剪自 OpenGameArt「[Wierd Whooshes](https://opengameart.org/content/wierd-whooshes)」（作者 bosslevelaudio），以 **CC0** 授權取用（該投稿同時提供多種授權，CC0 為其中之一，不要求標註）。本檔經裁切、降 3 個半音（維持原長度）、低頻 +4dB / 高頻 −3dB、正規化與淡出處理。
+原本有 `js/audio.js` + `assets/whoosh.mp3`，並在首次使用者手勢時解鎖音訊、帶著風切音重播一次卡片飛入。
+
+該設計有嚴重副作用：使用者**第一次點連結**時，`pointerdown` 觸發重播，`gsap.from()` 會在按下的當下把卡片瞬間移出畫面，`click` 因此不成立 —— 表現為「第一下沒反應，要點第二下」。2026-07-31 連同音效整組移除。
 
 ## 換文案／頭像
 
