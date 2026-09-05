@@ -5,19 +5,26 @@
 Linktree 式個人名片＋落地頁。純靜態 HTML/CSS/JS，無框架、無建置步驟。
 視覺：Ludens（Kojima Productions）工程美學 — 鈦白 65 / 碳黑 25 / 工業金 10 / 氧氣藍 2。
 
-## 後台（免 git 直接改）
+## 維護方式
 
-- 後台網址：`https://terrgff8.github.io/LinkTree/admin.html`（也可從首頁右下角的鎖頭圖示進，平時近乎隱形）
-- 首次設定：開 `https://terrgff8.github.io/LinkTree/setup.html`，照頁面步驟建 fine-grained PAT（只限本 repo、只有 Contents 讀寫）→ 設帳密 → 加密寫入
-- 登入後可：改名稱／標語／簡介／頭像縮寫、上傳大頭貼、編輯／新增／刪除／排序所有連結
-- 修改生效時間：1–10 分鐘（GitHub Pages 建置＋CDN 快取），手機請重新整理
-- **換密碼／疑似外洩**：重跑 setup.html 並**貼一把新 PAT**，完成後到 GitHub 撤銷舊 PAT — 只改密碼不換 PAT 等於沒換鎖（舊加密檔永遠留在 git 歷史）
-- PAT 到期：同上，重跑 setup.html
-- 安全模型：`auth.json` 是公開的加密檔，防線在密碼強度 — 用 setup 頁產生的隨機密碼（約 117 bits）最穩
+直接編輯檔案 → `git push` → GitHub Pages 約 1 分鐘自動更新。
 
-## 新增／修改連結（手動方式）
+### 已移除：瀏覽器後台（2026-09-06）
 
-也可以直接編輯 **`js/links.js`**（注意：後台管理格式，鍵要雙引號）。複製一個物件、改內容、存檔即可：
+原本有 `admin.html` / `setup.html` 可以免 git 改內容，已整組移除，連同首頁右下角的幽靈鎖頭入口。
+
+移除原因：那個設計把一把 **GitHub fine-grained PAT（對本 repo 有 Contents 讀寫）** 加密後寫成
+`auth.json`，而 GitHub Pages 會公開供應這個檔—— 任何人都能下載它離線破密碼，成功就拿到寫入權。
+把 repo 轉私有也沒用，Pages 照樣供應。實際使用頻率又極低（穩定期 5 週只用2 次），
+不值得為它永久背一個公開的加密 token 檔。
+
+❗ `auth.json` 雖然已從工作區刪除，**git 歷史裡的副本永遠拿不掉**。唯一有效的補救是
+到 GitHub 把那把 PAT **Revoke**（Settings → Developer settings → Personal access tokens →
+Fine-grained tokens）。撤銷後舊檔就只是一坨廢字串。
+
+## 新增／修改連結
+
+編輯 **`js/links.js`**。複製一個物件、改內容、存檔即可：
 
 ```js
 {
@@ -48,11 +55,17 @@ Linktree 式個人名片＋落地頁。純靜態 HTML/CSS/JS，無框架、無�
 
 ## 換文案／頭像
 
-編輯 `index.html`：
-- `<h1 class="name">` — 姓名
-- `<p class="tagline">` — 標語
-- `<p class="bio">` — 簡介
-- `.avatar-frame` SVG 裡的 `YN` — 姓名縮寫（或整個換成 `<img>`）
+編輯 **`js/profile.js`**：
+- `name` — 姓名（也會套進分頁標題與頁尾版權）
+- `tagline` — 標語
+- `bio` — 簡介（`
+` 換行）
+- `initial` — 頭像缺圖時的姓名縮寫
+
+不要改 `index.html` 裡的 `.name` / `.tagline` / `.bio`：`js/main.js` 載入後會用 `PROFILE`
+覆寫這三個元素，改了也會被蓋掉。
+
+頭像檔：直接換掉 `assets/avatar.jpg`。
 
 ## 本機預覽
 

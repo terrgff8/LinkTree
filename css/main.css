@@ -10,7 +10,7 @@
 html { background: var(--c-white); }
 
 body {
-  position: relative; /* .admin-entry 手機版 absolute 的定位基準 */
+  position: relative; /* .skip-link absolute 的定位基準 */
   font-family: var(--font-display);
   font-size: var(--fs-body);
   color: var(--c-black);
@@ -299,34 +299,6 @@ body::after {
   font-size: var(--fs-micro);
   letter-spacing: var(--ls-caps);
   color: var(--c-grey);
-}
-
-/* ---------- 後台入口（幽靈模式：右下角、平時近乎隱形） ---------- */
-/* 手機用 absolute 貼在文件末端，不用 fixed：fixed 會壓住連結按鈕的點擊區 */
-.admin-entry {
-  position: absolute;
-  bottom: 14px;
-  right: 52px; /* 讓開 .hud-corners .br（right 14px + 26px 寬） */
-  z-index: var(--z-corners);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  color: var(--c-gold);
-  background: var(--c-black);
-  border: 1px solid var(--c-gold);
-  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
-  opacity: 0.12;
-  transition: opacity 0.25s ease;
-}
-.admin-entry svg { width: 15px; height: 15px; }
-.admin-entry:hover,
-.admin-entry:focus-visible,
-.admin-entry:active { opacity: 1; }
-/* 桌機：主欄夠窄，可以常駐右下不擋任何按鈕 */
-@media (min-width: 768px) {
-  .admin-entry { position: fixed; }
 }
 
 /* ---------- 共用狀態 ---------- */

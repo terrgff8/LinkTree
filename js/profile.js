@@ -1,4 +1,5 @@
-/* ADMIN-MANAGED. 由後台 admin.html 管理。手動編輯請維持 JSON 格式：鍵要雙引號，結尾必須是 }; 後面不要加任何東西。 */
+/* 個人資料。手動編輯此檔，改完 git push，GitHub Pages 約 1 分鐘後生效。
+   原本的「鍵要雙引號」限制來自已移除的後台（2026-09-06），現在是普通 JS，引號風格自由。 */
 const PROFILE = {
   "name": "吉貓",
   "tagline": "Porter / Builder / Creator",
