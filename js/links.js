@@ -9,6 +9,13 @@ const LINKS = [
     "highlight": true
   },
   {
+    "label": "看看哪些貓在找家",
+    "sublabel": "目前等家的貓咪都在這",
+    "url": "https://shop.meowislandstay.com/adoption",
+    "icon": "link",
+    "highlight": false
+  },
+  {
     "label": "網站製作/落地頁/網頁客製化",
     "sublabel": "網頁需求請來這邊~",
     "url": "https://terrgff8.github.io/",
