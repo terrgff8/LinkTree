@@ -173,6 +173,7 @@ body::after {
   color: var(--c-grey);
   font-weight: 300;
   line-height: 1.7;
+  white-space: pre-line; /* profile.js 的 \n 照樣換行 */
 }
 
 /* ---------- links（碳纖維按鈕） ---------- */
