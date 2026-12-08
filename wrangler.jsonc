@@ -1,0 +1,9 @@
+{
+  // 正式網址 link.yasendo.com（Cloudflare）；GitHub Pages 舊網址照常運作
+  // 部署：在此資料夾執行 npx wrangler deploy
+  "name": "linktree",
+  "compatibility_date": "2026-11-23",
+  "routes": [{ "pattern": "link.yasendo.com", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": { "directory": "." }
+}

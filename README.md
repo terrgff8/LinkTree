@@ -1,13 +1,14 @@
 # LinkTree — 個人品牌連結頁
 
-正式網址：https://terrgff8.github.io/LinkTree/ （路徑大小寫敏感）
+正式網址：https://link.yasendo.com （Cloudflare，2026-12-08 起）
+舊網址：https://terrgff8.github.io/LinkTree/ （GitHub Pages，照常運作；路徑大小寫敏感）
 
 Linktree 式個人名片＋落地頁。純靜態 HTML/CSS/JS，無框架、無建置步驟。
 視覺：Ludens（Kojima Productions）工程美學 — 鈦白 65 / 碳黑 25 / 工業金 10 / 氧氣藍 2。
 
 ## 維護方式
 
-直接編輯檔案 → `git push` → GitHub Pages 約 1 分鐘自動更新。
+直接編輯檔案 → `git push`（更新 GitHub Pages）→ `npx wrangler deploy`（更新 link.yasendo.com）。兩邊都要做，否則內容會不一致。
 
 ### 已移除：瀏覽器後台（2026-09-06）
 
@@ -86,8 +87,5 @@ git push
 
 GitHub Pages 會在 push 後約 1 分鐘自動更新。
 
-## 自訂網域（未來選配）
-
-1. 在 repo 根目錄加 `CNAME` 檔，內容一行：你的網域（例 `links.example.tw`）
-2. DNS 加 CNAME 記錄指向 `terrgff8.github.io`
-3. repo Settings → Pages → Custom domain 填入同網域並勾 Enforce HTTPS
+接著在本資料夾執行 `npx wrangler deploy`（需登入擁有 yasendo.com 的 Cloudflare 帳號），
+依 `wrangler.jsonc` 把整個資料夾當靜態檔部署到 link.yasendo.com；`.assetsignore` 排除 `.git`、README 與設定檔。
