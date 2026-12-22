@@ -16,6 +16,8 @@ const ICONS = {
     '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="16" height="11" rx="3"/><path d="M8.5 7.8l4 2.2-4 2.2z" fill="currentColor" stroke="none"/></svg>',
   mail:
     '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="M2.5 5.5L10 11l7.5-5.5"/></svg>',
+  line:
+    '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8c-4.4 0-8 2.8-8 6.3 0 3.1 2.8 5.7 6.7 6.2.5.1.6.4.5.9l-.2 1.5c0 .4.3.6.7.4 3.6-2 8.3-4.9 8.3-9 0-3.5-3.6-6.3-8-6.3z"/><path d="M6.5 9.2h.01M10 9.2h.01M13.5 9.2h.01"/></svg>',
   globe:
     '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15"/><ellipse cx="10" cy="10" rx="3.4" ry="7.5"/></svg>',
   file:

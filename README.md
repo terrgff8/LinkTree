@@ -33,7 +33,7 @@ Fine-grained tokens）。撤銷後舊檔就只是一坨廢字串。
   sublabel: "code & projects",  // 選填，按鈕下方小字
   url: "https://github.com/terrgff8",  // 必填
   icon: "github",               // 選填：github / x / instagram / youtube /
-                                //       mail / globe / file / link
+                                //       mail / line / globe / file / link
   highlight: false              // true = 金底強調款（最多一個）
 }
 ```

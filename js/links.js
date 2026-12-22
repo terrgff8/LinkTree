@@ -56,5 +56,12 @@ const LINKS = [
     "url": "mailto:terrgff8@gmail.com",
     "icon": "mail",
     "highlight": false
+  },
+  {
+    "label": "LINE",
+    "sublabel": "加我好友",
+    "url": "https://line.me/ti/p/~terrgff8",
+    "icon": "line",
+    "highlight": false
   }
 ];
