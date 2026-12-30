@@ -9,7 +9,8 @@
   --c-gold:  #C5A059;  /* Industrial Gold — 邊框、螺絲、規線（10%） */
   --c-blue:  #00E5FF;  /* Oxygen Blue — LED、掃描線、focus ring（2%） */
   --c-grey:  #4A4A4A;  /* Steel Grey — 格線、白底次要文字 */
-  --c-grey-on-black: #E2E2E4; /* 黑底上的次要文字（--c-grey 在黑底對比不足） */
+  --c-ink: #161617;
+  --c-shell: #EDEEEC;
 
   /* 字體 */
   --font-display: 'Jost', 'Futura', 'Century Gothic', 'Segoe UI', sans-serif;

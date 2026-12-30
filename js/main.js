@@ -54,18 +54,15 @@ function renderLinks(list) {
       a.rel = 'noopener noreferrer';
     }
 
-    a.style.setProperty('--weave-x', -((index * 53) % 96) + 'px');
-    a.style.setProperty('--weave-y', -((index * 37) % 96) + 'px');
+    const plate = item.highlight ? 'brass' : 'shell-' + (index % 4);
+    a.style.setProperty('--shell', 'url("' + new URL('assets/mat/' + plate + '.webp', document.baseURI) + '")');
+    a.style.setProperty('--shell-end', 'url("' + new URL('assets/mat/' + plate + '-end.webp', document.baseURI) + '")');
+    a.style.setProperty('--disc', (index * 3) % 4);
 
     const skin = document.createElement('span');
     skin.className = 'link-card__skin';
     skin.setAttribute('aria-hidden', 'true');
     skin.appendChild(document.createElement('i'));
-
-    const screw = document.createElement('span');
-    screw.className = 'link-card__screw';
-    screw.setAttribute('aria-hidden', 'true');
-    screw.style.setProperty('--screw', (index * 3 + 1) % 4);
 
     const iconSpan = document.createElement('span');
     iconSpan.className = 'link-card__icon';
@@ -89,7 +86,6 @@ function renderLinks(list) {
     a.appendChild(skin);
     a.appendChild(iconSpan);
     a.appendChild(textDiv);
-    a.appendChild(screw);
     li.appendChild(a);
     ul.appendChild(li);
   });
