@@ -640,12 +640,12 @@ def screen():
     def cast(mask, dx, dy, blur):
         return ndi.gaussian_filter(ndi.shift(mask, (dy * RES, dx * RES), order=1), blur * RES)
 
-    bleed = cast(lit, 0, 0, 1.4)[..., None] * np.array([0.015, 0.035, 0.09])
+    bleed = cast(lit, 0, 0, 1.4)[..., None] * np.array([0.070, 0.032, 0.018])
     face = np.clip(glass + bleed, 0, 1) * (1 - lit)[..., None]
     drop = 1 - (1 - 0.60 * cast(body, 0.3, 1.0, 0.8)) * (1 - 0.32 * cast(body, 1.2, 4, 3)) * (1 - 0.14 * cast(body, 2, 8, 6))
     spill = 0.22 * cast(body, 0, 0, 7.5)
     around = 1 - (1 - drop) * (1 - spill)
-    tint = (np.array([0.13, 0.115, 0.10]) * (drop * (1 - spill))[..., None] + np.array([0.10, 0.34, 0.95]) * spill[..., None]) / np.maximum(around, 1e-5)[..., None]
+    tint = (np.array([0.13, 0.115, 0.10]) * (drop * (1 - spill))[..., None] + np.array([0.98, 0.50, 0.30]) * spill[..., None]) / np.maximum(around, 1e-5)[..., None]
     alpha = body + (1 - body) * around
     col = (face * body[..., None] + tint * ((1 - body) * around)[..., None]) / np.maximum(alpha, 1e-5)[..., None]
     save("screen", col, alpha, quality=92)
