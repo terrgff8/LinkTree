@@ -44,7 +44,7 @@ const LINKS = [
     "highlight": false
   },
   {
-    "label": "Instergram",
+    "label": "Instagram",
     "sublabel": "我的IG",
     "url": "https://www.instagram.com/tainancat.waytohome/",
     "icon": "instagram",
