@@ -30,7 +30,7 @@ function renderLinks(list) {
   const ul = document.getElementById('link-list');
   if (!ul) return;
 
-  list.forEach(function (item) {
+  list.forEach(function (item, index) {
     if (!item || !item.url) {
       console.warn('[links] 跳過缺少 url 的項目:', item);
       return;
@@ -54,6 +54,19 @@ function renderLinks(list) {
       a.rel = 'noopener noreferrer';
     }
 
+    a.style.setProperty('--weave-x', -((index * 53) % 96) + 'px');
+    a.style.setProperty('--weave-y', -((index * 37) % 96) + 'px');
+
+    const skin = document.createElement('span');
+    skin.className = 'link-card__skin';
+    skin.setAttribute('aria-hidden', 'true');
+    skin.appendChild(document.createElement('i'));
+
+    const screw = document.createElement('span');
+    screw.className = 'link-card__screw';
+    screw.setAttribute('aria-hidden', 'true');
+    screw.style.setProperty('--screw', (index * 3 + 1) % 4);
+
     const iconSpan = document.createElement('span');
     iconSpan.className = 'link-card__icon';
     iconSpan.innerHTML = ICONS[item.icon] || ICONS.link; // 只注入信任的本地 SVG
@@ -73,8 +86,10 @@ function renderLinks(list) {
       textDiv.appendChild(subSpan);
     }
 
+    a.appendChild(skin);
     a.appendChild(iconSpan);
     a.appendChild(textDiv);
+    a.appendChild(screw);
     li.appendChild(a);
     ul.appendChild(li);
   });

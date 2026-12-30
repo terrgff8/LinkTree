@@ -20,6 +20,7 @@
 
   <!-- 固定裝飾層 -->
   <div class="layer-grid" aria-hidden="true"></div>
+  <div class="layer-light" aria-hidden="true"></div>
   <div class="layer-scanline" aria-hidden="true"></div>
   <div class="hud-corners" aria-hidden="true">
     <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
@@ -35,6 +36,7 @@
 
   <main class="card-column">
     <section id="identity">
+      <div class="avatar-mount">
       <img class="avatar-frame avatar-frame--img" src="assets/avatar.jpg" alt="頭像"
            onerror="this.remove()"
            onload="var f=document.querySelector('.avatar-frame--fallback'); if(f) f.style.display='none';">
@@ -57,6 +59,7 @@
           <circle cx="108" cy="108" r="4" fill="#2A2A2C"/><line x1="105" y1="108" x2="111" y2="108"/>
         </g>
       </svg>
+      </div>
       <h1 class="name">吉貓王</h1>
       <p class="tagline">Porter / Builder / Creator</p>
       <p class="bio">台南在地貓咪中途</p>
@@ -79,10 +82,10 @@
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/profile.js"></script>
   <script src="js/links.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/light.js"></script>
   <script src="js/motion.js"></script>
 </body>
 </html>

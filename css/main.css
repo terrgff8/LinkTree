@@ -14,35 +14,26 @@ body {
   font-family: var(--font-display);
   font-size: var(--fs-body);
   color: var(--c-black);
-  background: var(--c-white);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
 
-/* 噪點 — inline SVG feTurbulence data URI，極淡 */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: var(--z-noise);
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 /* ---------- 裝飾層 ---------- */
 
-/* 工程格線：48px 細格 + 每 240px 一條粗線 */
 .layer-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-grid);
+  background: url("../assets/mat/plate.webp") 50% var(--seam, 31px) / 480px 480px;
+}
+.layer-light {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: var(--z-grid);
-  background-image:
-    repeating-linear-gradient(0deg,  rgba(74, 74, 74, 0.06) 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(90deg, rgba(74, 74, 74, 0.06) 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(0deg,  rgba(74, 74, 74, 0.10) 0 1px, transparent 1px 240px),
-    repeating-linear-gradient(90deg, rgba(74, 74, 74, 0.10) 0 1px, transparent 1px 240px);
+  background:
+    radial-gradient(130% 105% at 30% 0%, rgba(58, 52, 44, 0) 22%, rgba(58, 52, 44, 0.10) 62%, rgba(58, 52, 44, 0.24) 100%);
 }
 
 /* 氧氣藍掃描條：只由 GSAP 位移，無 GSAP 時由 no-motion 隱藏 */
@@ -65,19 +56,18 @@ body::after {
   will-change: transform;
 }
 
-/* HUD 四角括號 */
 .hud-corners span {
-  position: fixed;
-  width: 26px;
-  height: 26px;
-  z-index: var(--z-corners);
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  z-index: var(--z-rail);
   pointer-events: none;
-  border: 0 solid var(--c-gold);
+  background: url("../assets/mat/brackets.webp") 0 0 / 176px 44px no-repeat;
 }
-.hud-corners .tl { top: 52px;  left: 14px;  border-top-width: 2px;    border-left-width: 2px;  transform-origin: top left; }
-.hud-corners .tr { top: 52px;  right: 14px; border-top-width: 2px;    border-right-width: 2px; transform-origin: top right; }
-.hud-corners .bl { bottom: 14px; left: 14px;  border-bottom-width: 2px; border-left-width: 2px;  transform-origin: bottom left; }
-.hud-corners .br { bottom: 14px; right: 14px; border-bottom-width: 2px; border-right-width: 2px; transform-origin: bottom right; }
+.hud-corners .tl { top: var(--bracket, 44px); left: -3px;  background-position-x: 0; }
+.hud-corners .tr { top: var(--bracket, 44px); right: 0; width: 41px; background-position-x: -44px; }
+.hud-corners .bl { bottom: 0;   left: -3px;  background-position-x: -88px; }
+.hud-corners .br { bottom: 0;   right: 0; width: 41px; background-position-x: -132px; }
 
 /* ---------- HUD 狀態列（拉絲金屬） ---------- */
 .hud-bar {
@@ -92,9 +82,10 @@ body::after {
   justify-content: space-between;
   padding: 0 16px;
   background:
-    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.05) 45%, transparent 60%),
-    repeating-linear-gradient(90deg, #1A1A1B 0 2px, #202022 2px 4px);
-  border-bottom: 1px solid var(--c-gold);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0, rgba(255, 255, 255, 0) 3px),
+    linear-gradient(100deg, transparent 12%, rgba(255, 255, 255, 0.10) 30%, transparent 52%, rgba(255, 255, 255, 0.05) 84%, transparent),
+    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.35)),
+    url("../assets/mat/anodised.webp") 0 0 / 320px 96px;
   color: var(--c-white);
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
@@ -107,16 +98,37 @@ body::after {
   gap: 8px;
   color: var(--c-blue);
 }
+.hud-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 17px;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #F3DC9C 0 0.7px, #B7914A 0.7px 2.2px, #5E4519 2.2px 3px, transparent 3px),
+    linear-gradient(180deg, rgba(33, 29, 25, 0.62) 3px, rgba(33, 29, 25, 0.26) 6px, rgba(33, 29, 25, 0.08) 11px, transparent);
+}
 .led {
-  width: 6px;
-  height: 6px;
-  background: var(--c-blue);
-  box-shadow: 0 0 6px var(--c-blue);
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin: -4px -3px;
+  background: url("../assets/mat/led-off.webp") center / 16px 16px;
+}
+.led::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  background:
+    url("../assets/mat/led-on.webp") center / 16px 16px no-repeat,
+    radial-gradient(circle, rgba(0, 229, 255, 0.42) 4px, rgba(0, 229, 255, 0.12) 9px, transparent 15px);
   animation: led-blink 2.4s infinite;
 }
 @keyframes led-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
+  0%, 46%, 100% { opacity: 1; }
+  56%, 88% { opacity: 0; }
 }
 
 /* ---------- 主欄 ---------- */
@@ -138,18 +150,41 @@ body::after {
   padding: 24px 0 40px;
   perspective: 600px; /* 桌機頭像傾斜用 */
 }
+.avatar-mount {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin: 6px auto 30px;
+}
 .avatar-frame {
   width: 132px;
   height: 132px;
   display: block;
-  margin: 0 auto 22px;
 }
-/* 上傳的真頭像：自動裁八角形＋金邊（檔案不存在時 onerror 自移除、顯示 SVG 後備） */
 .avatar-frame--img {
+  position: absolute;
+  inset: 0;
   object-fit: cover;
   clip-path: polygon(18% 0, 82% 0, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0 82%, 0 18%);
-  border: 1.5px solid var(--c-gold);
   background: var(--c-black);
+}
+.avatar-mount::before,
+.avatar-mount::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.avatar-mount::before {
+  inset: 0;
+  clip-path: polygon(18% 0, 82% 0, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0 82%, 0 18%);
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.34) 0, rgba(255, 255, 255, 0.13) 27%, rgba(255, 255, 255, 0.05) 38%, transparent 38.6%),
+    linear-gradient(300deg, rgba(255, 255, 255, 0.10), transparent 24%);
+}
+.avatar-mount::after {
+  inset: -34px;
+  background: url("../assets/mat/octagon.webp") center / 100% 100%;
 }
 .name {
   font-size: var(--fs-name);
@@ -157,6 +192,7 @@ body::after {
   letter-spacing: var(--ls-caps);
   text-transform: uppercase;
   line-height: 1.05;
+  text-shadow: 0 -0.6px 0.4px rgba(0, 0, 0, 0.55), 0 1.2px 0.4px rgba(255, 255, 255, 0.95);
 }
 .tagline {
   margin-top: 10px;
@@ -182,12 +218,25 @@ body::after {
 #links {
   overflow-x: hidden;
   overflow-x: clip;
+  margin-inline: -16px;
+  padding: 0 16px 28px;
 }
 #link-list {
   list-style: none;
   padding: 0;
   display: grid;
   gap: var(--sp-2);
+}
+#link-list li {
+  position: relative;
+}
+#link-list li::before {
+  content: '';
+  position: absolute;
+  inset: -28px;
+  pointer-events: none;
+  border: 56px solid transparent;
+  border-image: url("../assets/mat/card-shadow.webp") 168 fill / 56px stretch;
 }
 .link-card {
   position: relative;
@@ -198,30 +247,60 @@ body::after {
   padding: 12px 18px 12px 24px;
   text-decoration: none;
   color: var(--c-white);
-  border: 1px solid rgba(197, 160, 89, 0.45);
-  /* 剪影紀律：切掉右上角 */
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-  /* 碳纖維：四層 radial-gradient 錯位編織 */
-  background:
-    radial-gradient(circle at 1px 1px, #232325 1px, transparent 1.6px),
-    radial-gradient(circle at 6px 6px, #232325 1px, transparent 1.6px),
-    radial-gradient(circle at 1px 6px, #0E0E0F 1px, transparent 1.6px),
-    radial-gradient(circle at 6px 1px, #0E0E0F 1px, transparent 1.6px),
-    var(--c-black);
-  background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, auto;
-  transition: border-color 0.25s;
+  background: url("../assets/mat/carbon-a.webp") var(--weave-x, 0) var(--weave-y, 0) / 96px 96px;
 }
-/* 左緣 LED 方塊 */
+.link-card__skin,
+.link-card__skin::before,
+.link-card__skin::after,
+.link-card__skin i {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.link-card__skin { overflow: hidden; }
+.link-card__skin::before {
+  background: url("../assets/mat/carbon-b.webp") var(--weave-x, 0) var(--weave-y, 0) / 96px 96px;
+  opacity: var(--turn, 0.35);
+}
+.link-card__skin i {
+  inset: -40% -60%;
+  background: linear-gradient(112deg,
+    transparent 30%,
+    rgba(236, 242, 250, 0.045) 38%,
+    rgba(236, 242, 250, 0.145) 45.5%,
+    rgba(236, 242, 250, 0.17) 50%,
+    rgba(236, 242, 250, 0.03) 50.8%,
+    transparent 66%);
+  transform: translate3d(var(--glide, 12%), 0, 0);
+}
+.link-card__skin::after {
+  border: 20px solid transparent;
+  border-image: url("../assets/mat/frame.webp") 60 / 20px stretch;
+}
+.link-card__icon,
+.link-card__text { position: relative; }
+.link-card__screw {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  background: url("../assets/mat/screws.webp") calc(var(--screw, 0) * -14px) 0 / 56px 14px;
+}
 .link-card::before {
   content: '';
   position: absolute;
-  left: 9px;
+  z-index: 1;
+  left: -2px;
   top: 50%;
   translate: 0 -50%;
-  width: 6px;
-  height: 6px;
-  background: var(--c-blue);
-  box-shadow: 0 0 5px var(--c-blue);
+  width: 32px;
+  height: 32px;
+  background:
+    url("../assets/mat/led-on.webp") center / 16px 16px no-repeat,
+    radial-gradient(circle, rgba(0, 229, 255, 0.40) 4px, rgba(0, 229, 255, 0.11) 9px, transparent 15px);
 }
 /* hover 藍色底線：只動 transform */
 .link-card::after {
@@ -231,14 +310,15 @@ body::after {
   bottom: 0;
   height: 2px;
   width: 100%;
+  z-index: 1;
   background: var(--c-blue);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.25s ease;
 }
-.link-card:hover { border-color: var(--c-gold); }
 .link-card:hover::after { transform: scaleX(1); }
 .link-card:hover::before { animation: led-blink 0.5s infinite; }
+.link-card:active { filter: brightness(0.86); }
 
 .link-card__icon {
   display: inline-flex;
@@ -269,12 +349,24 @@ body::after {
 
 /* 金底變體（highlight:true 用；初始無人使用仍必須存在） */
 .link-card.is-highlight {
-  background: linear-gradient(115deg, #B8934E, #D5B169 40%, #C5A059 60%, #A8873F);
+  background: url("../assets/mat/brass.webp") 0 0 / 320px 96px;
   color: var(--c-black);
-  border-color: var(--c-black);
+}
+.link-card.is-highlight .link-card__skin::before { content: none; }
+.link-card.is-highlight .link-card__skin i {
+  background: linear-gradient(94deg,
+    rgba(70, 46, 10, 0.26) 22%,
+    rgba(255, 244, 208, 0.10) 36%,
+    rgba(255, 247, 220, 0.52) 47%,
+    rgba(255, 244, 208, 0.12) 58%,
+    rgba(70, 46, 10, 0.28) 78%);
+}
+.link-card.is-highlight .link-card__label,
+.link-card.is-highlight .link-card__sublabel {
+  text-shadow: 0 1px 0 rgba(255, 244, 205, 0.65);
 }
 .link-card.is-highlight .link-card__icon { color: var(--c-black); }
-.link-card.is-highlight .link-card__sublabel { color: #3A3325; }
+.link-card.is-highlight .link-card__sublabel { color: #221B0D; }
 
 /* ---------- spec footer ---------- */
 #spec {
@@ -284,10 +376,15 @@ body::after {
 }
 .gold-rule {
   border: 0;
-  height: 1px;
+  height: 3px;
   width: 70%;
   margin: 0 auto 18px;
-  background: linear-gradient(90deg, transparent, var(--c-gold), transparent);
+  border-radius: 1.5px;
+  background:
+    linear-gradient(90deg, transparent 20%, rgba(255, 250, 228, 0.75) 38%, transparent 58%),
+    linear-gradient(180deg, rgba(255, 240, 196, 0.9) 0 0.7px, transparent 0.7px 2.2px, rgba(60, 42, 12, 0.8) 2.2px),
+    url("../assets/mat/brass.webp") 0 0 / 320px 96px;
+  box-shadow: 0 1px 1px rgba(33, 29, 25, 0.55), 1px 3px 4px rgba(33, 29, 25, 0.28);
 }
 .spec-notes {
   font-family: var(--font-mono);
@@ -336,8 +433,8 @@ a:focus-visible {
 @media (min-width: 768px) {
   .rail {
     display: block;
-    position: fixed;
-    top: 50%;
+    position: absolute;
+    top: calc(var(--seam, 31px) + 240px);
     z-index: var(--z-rail);
     font-family: var(--font-mono);
     font-size: var(--fs-micro);
@@ -348,13 +445,12 @@ a:focus-visible {
   .rail--left  { left: 18px;  transform: translateY(-50%) rotate(180deg); }
   .rail--right { right: 18px; transform: translateY(-50%); }
 
-  /* 保證捲動高度給視差（總頁高 ~150vh） */
   #spec { padding-top: 42vh; }
 }
 
 /* ---------- reduced motion / no-motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .led,
+  .led::after,
   .link-card:hover::before { animation: none; }
   .layer-scanline { display: none; }
 }

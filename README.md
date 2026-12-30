@@ -42,6 +42,14 @@ Fine-grained tokens）。撤銷後舊檔就只是一坨廢字串。
 - `icon` 打錯或留空自動用預設鏈結圖示
 - `mailto:` / `tel:` 連結不會開新分頁
 
+## 材質
+
+`assets/mat/` 的貼圖由 `materials/render.py` 用同一組光源算出來（需要 Python 的 numpy、scipy、Pillow），不是手繪也不是照片。
+
+- 全部重算：`python materials/render.py`；只算一種：`python materials/render.py brass`
+- `js/light.js` 依卡片在畫面上的位置移動反光，並把鋼板接縫對齊到自介與第一張卡片之間
+- 光源固定在左上方，新增零件時陰影要往右下
+
 ## 動效
 
 - 連結卡開場從左右隨機一側水平飛入（`js/motion.js` 的 `cardFlyInVars()`：0.36s、`expo.out`、間隔 0.035s）

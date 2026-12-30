@@ -5,12 +5,11 @@
    單一 gsap.matchMedia() 實例、三次 mm.add()：
      A: prefers-reduced-motion → 不註冊任何動畫
      B: 允許動效的所有裝置（含手機）→ 開機序列 + 待機掃描線
-     C: 桌機（pointer:fine + >=768px）→ 磁吸 + 視差 + 頭像傾斜
+     C: 桌機（pointer:fine + >=768px）→ 磁吸 + 頭像傾斜
    ========================================================== */
 (function () {
   'use strict';
   if (!window.gsap) return;
-  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
   const mm = gsap.matchMedia();
   const CARD_STAGGER = 0.035;
@@ -51,7 +50,7 @@
         { y: function () { return window.innerHeight + 160; }, duration: 0.5, ease: 'power1.inOut' },
         0.25)
       // 頭像顯影（不動 clip-path — img 版頭像有八角 polygon，混插值會跳）
-      .from('.avatar-frame', {
+      .from('.avatar-mount', {
         autoAlpha: 0,
         scale: 1.06,
         duration: 0.6
@@ -120,35 +119,8 @@
       });
     });
 
-    // 捲動視差：頁面有足夠捲動距離才建 trigger
-    if (window.ScrollTrigger &&
-        document.documentElement.scrollHeight > window.innerHeight * 1.15) {
-      const parallax = [
-        ['.layer-grid',      { yPercent: -6 }],
-        ['.hud-corners span', { yPercent: -12 }],
-        ['.spec-notes',      { yPercent: -18 }],
-        ['.avatar-frame',    { y: -20 }]
-      ].map(function (pair) {
-        return gsap.to(pair[0], Object.assign({}, pair[1], {
-          ease: 'none',
-          scrollTrigger: {
-            trigger: document.body,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: true
-          }
-        }));
-      });
-      cleanups.push(function () {
-        parallax.forEach(function (t) {
-          if (t.scrollTrigger) t.scrollTrigger.kill();
-          t.kill();
-        });
-      });
-    }
-
     // 頭像指標傾斜 ±3deg
-    const avatar = document.querySelector('.avatar-frame');
+    const avatar = document.querySelector('.avatar-mount');
     if (avatar) {
       const rxTo = gsap.quickTo(avatar, 'rotationX', { duration: 0.4, ease: 'power2' });
       const ryTo = gsap.quickTo(avatar, 'rotationY', { duration: 0.4, ease: 'power2' });
