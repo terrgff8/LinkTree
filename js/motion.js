@@ -55,6 +55,15 @@
         scale: 1.06,
         duration: 0.6
       }, 0.35)
+      .from('.avatar-frame', {
+        keyframes: [
+          { opacity: 0, duration: 0 },
+          { opacity: 0, duration: 0.45 },
+          { opacity: 0.85, duration: 0.05 },
+          { opacity: 0.15, duration: 0.08 },
+          { opacity: 1, duration: 0.22 }
+        ]
+      }, 0.35)
       // 姓名 / tagline（字距固定在 CSS，只動 opacity）
       .from('.name', { y: 12, autoAlpha: 0, duration: 0.45 }, 0.6)
       .from('.tagline', { autoAlpha: 0, duration: 0.4 }, 0.75)

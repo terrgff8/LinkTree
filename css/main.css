@@ -152,39 +152,77 @@ body {
 }
 .avatar-mount {
   position: relative;
+  isolation: isolate;
   width: 132px;
   height: 132px;
-  margin: 6px auto 30px;
+  margin: 2px auto 28px;
 }
 .avatar-frame {
   width: 132px;
   height: 132px;
   display: block;
 }
+.avatar-frame,
+.avatar-pixels {
+  clip-path: polygon(18% 0, 82% 0, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0 82%, 0 18%);
+}
 .avatar-frame--img {
   position: absolute;
   inset: 0;
   object-fit: cover;
-  clip-path: polygon(18% 0, 82% 0, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0 82%, 0 18%);
   background: var(--c-black);
+  filter: brightness(1.42) contrast(1.04) saturate(1.12);
 }
 .avatar-mount::before,
 .avatar-mount::after {
   content: '';
   position: absolute;
-  z-index: 1;
   pointer-events: none;
 }
 .avatar-mount::before {
-  inset: 0;
-  clip-path: polygon(18% 0, 82% 0, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0 82%, 0 18%);
+  inset: -4.2px;
+  z-index: 2;
+  clip-path: polygon(18.7% 0, 81.3% 0, 100% 18.7%, 100% 81.3%, 81.3% 100%, 18.7% 100%, 0 81.3%, 0 18.7%);
   background:
-    linear-gradient(118deg, rgba(255, 255, 255, 0.34) 0, rgba(255, 255, 255, 0.13) 27%, rgba(255, 255, 255, 0.05) 38%, transparent 38.6%),
-    linear-gradient(300deg, rgba(255, 255, 255, 0.10), transparent 24%);
+    linear-gradient(118deg, rgba(255, 255, 255, 0.30) 0, rgba(255, 255, 255, 0.11) 25%, rgba(255, 255, 255, 0.05) 34%, transparent 34.5%),
+    linear-gradient(300deg, rgba(255, 255, 255, 0.10), transparent 22%);
 }
 .avatar-mount::after {
   inset: -34px;
-  background: url("../assets/mat/octagon.webp") center / 100% 100%;
+  z-index: -1;
+  background: url("../assets/mat/screen.webp") center / 100% 100%;
+}
+.avatar-pixels {
+  --pitch: 3px;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 10, 0.26) 0 calc(var(--pitch) / 3), transparent calc(var(--pitch) / 3) var(--pitch)),
+    repeating-linear-gradient(90deg, #FFCACA 0 calc(var(--pitch) / 3), #CCFFD2 calc(var(--pitch) / 3) calc(var(--pitch) * 2 / 3), #CAD6FF calc(var(--pitch) * 2 / 3) var(--pitch));
+}
+.avatar-pixels::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40%;
+  background: linear-gradient(180deg, transparent, rgba(6, 10, 34, 0.16) 70%, transparent);
+  animation: refresh-roll 5.5s linear infinite;
+}
+@media (min-resolution: 1.5dppx) {
+  .avatar-pixels { --pitch: 1.5px; }
+}
+@media (min-resolution: 2.5dppx) {
+  .avatar-pixels { --pitch: 2px; }
+}
+@keyframes refresh-roll {
+  from { transform: translateY(-110%); }
+  to { transform: translateY(260%); }
 }
 .name {
   font-size: var(--fs-name);
@@ -451,6 +489,7 @@ a:focus-visible {
 /* ---------- reduced motion / no-motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .led::after,
+  .avatar-pixels::after,
   .link-card:hover::before { animation: none; }
   .layer-scanline { display: none; }
 }
