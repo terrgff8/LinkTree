@@ -44,11 +44,13 @@ Fine-grained tokens）。撤銷後舊檔就只是一坨廢字串。
 
 ## 材質
 
-`assets/mat/` 的貼圖由 `materials/render.py` 用同一組光源算出來（需要 Python 的 numpy、scipy、Pillow），不是手繪也不是照片。
+參考 Ludens 實體裝甲：緞面白漆硬殼、滲墨板縫、做舊黃銅圓盤、消光黑橡膠。`assets/mat/` 的貼圖全由 `materials/render.py` 算出來（需要 Python 的 numpy、scipy、Pillow，字型用 Windows 內建 Bahnschrift）。
 
-- 全部重算：`python materials/render.py`；只算一種：`python materials/render.py brass`
-- `js/light.js` 依卡片在畫面上的位置移動反光，並把鋼板接縫對齊到自介與第一張卡片之間
-- 光源固定在左上方，新增零件時陰影要往右下
+- 全部重算：`python materials/render.py`（約 1 分鐘）；只算一種：`python materials/render.py discs`
+- 底板圖 `hull` 的凹槽、螺絲、黃銅盤位置在 `SLOTS`、`BOLTS`、`DISCS`，座標原點是第一張連結卡的正上方中央
+- 手機載 `hull-narrow`（同一張圖的中央 480px），桌機載 `hull`
+- `js/light.js` 把底板對齊連結區，並讓黃銅卡的反光跟著捲動移動
+- 頭像是黑玻璃顯示螢幕（`screen` 貼圖＋CSS 像素格），不要加金屬框
 
 ## 動效
 

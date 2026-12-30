@@ -70,7 +70,7 @@
       .from('.bio', { y: 8, autoAlpha: 0, duration: 0.4 }, 0.85)
       // 連結按鈕：一張張從螢幕左邊界外飛入就定位
       // x 用函式算，讓每張卡不管在哪都退到自己右緣出畫面為止
-      .from('#link-list li', cardFlyInVars(), 0.9)
+      .from('.link-card', cardFlyInVars(), 0.9)
       // 微註記閃爍進場
       .from('.hud-bar__id, .hud-bar__status, #spec', {
         keyframes: [
@@ -103,7 +103,7 @@
   mm.add('(prefers-reduced-motion: no-preference) and (pointer: fine) and (min-width: 768px)', function () {
     const cleanups = [];
 
-    // 磁吸按鈕：quickTo 免 tween 重複配置，位移上限 ±6px
+    // 磁吸按鈕：quickTo 免 tween 重複配置，位移上限 ±1.4px
     document.querySelectorAll('.link-card').forEach(function (btn) {
       btn.style.willChange = 'transform';
       const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3' });
@@ -113,8 +113,8 @@
         const r = btn.getBoundingClientRect();
         const relX = (e.clientX - r.left - r.width / 2) / (r.width / 2);
         const relY = (e.clientY - r.top - r.height / 2) / (r.height / 2);
-        xTo(gsap.utils.clamp(-6, 6, relX * 6));
-        yTo(gsap.utils.clamp(-6, 6, relY * 6));
+        xTo(gsap.utils.clamp(-1.4, 1.4, relX * 1.4));
+        yTo(gsap.utils.clamp(-1.4, 1.4, relY * 1.4));
       }
       function onLeave() { xTo(0); yTo(0); }
 
