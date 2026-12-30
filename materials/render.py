@@ -286,41 +286,31 @@ def shadow():
     save("card-shadow", np.ones(x.shape + (3,)) * [0.13, 0.115, 0.10], a, quality=88)
 
 
-def octagon():
-    size, pad, ring, photo = 200, 34, 10, 132
+def screen():
+    size, photo, rim = 200, 132, 4.5
     x, y = grid(size, size)
     c = size / 2
     ax, ay = np.abs(x - c), np.abs(y - c)
-    half = photo / 2
-    diag = (2 * half - 0.18 * photo) / np.sqrt(2)
-    out = np.maximum(np.maximum(ax, ay) - half, (ax + ay) / np.sqrt(2) - diag)
-    width = ring + 1.5
-    depth = ring - out
-    rgb = ring_material(depth, width, x.shape, 61, 2.2, 2.6)
-    metal = smooth(-0.1, 0.1, depth) * (1 - smooth(width - 0.1, width + 0.1, depth))
-    inside = 1 - smooth(-0.1, 0.1, out)
-    for k in range(4):
-        a = np.pi / 4 + k * np.pi / 2
-        reach = diag + ring * 0.46
-        cx, cy = c + reach * np.cos(a), c + reach * np.sin(a)
-        h, d, sao = screw(x, y, cx, cy, 2.7, 0.6 + k * 1.3)
-        well = 1 - smooth(0.1, 0.8, d)
-        rgb = rgb * (1 - 0.7 * well)[..., None]
-        sx, sy = slopes(h)
-        m = encode(shade(sx, sy, STEEL, (0.18, 0.24), ao=sao), 0.9)
-        cover = (1 - smooth(-0.12, 0.12, d))[..., None]
-        rgb = rgb * (1 - cover) + m * cover
+    diag = (photo - 0.18 * photo) / np.sqrt(2)
+    out = np.maximum(np.maximum(ax, ay) - photo / 2, (ax + ay) / np.sqrt(2) - diag)
+    depth = rim - out
     body = smooth(-0.1, 0.1, depth)
+    lit = 1 - smooth(-0.1, 0.1, out)
+    sx, sy = slopes(1.0 * smooth(0, 0.8, depth) * 0.8)
+    glass = encode(shade(sx, sy, np.full(3, 0.045), (0.05, 0.05), albedo=np.full(3, 0.001)), 0.55)
 
     def cast(mask, dx, dy, blur):
         return ndi.gaussian_filter(ndi.shift(mask, (dy * RES, dx * RES), order=1), blur * RES)
 
-    drop = 1 - (1 - 0.55 * cast(body, 0.4, 1.6, 1.1)) * (1 - 0.36 * cast(body, 1.6, 6, 4)) * (1 - 0.18 * cast(body, 2, 9, 5))
-    lip = np.clip(0.9 * cast(metal, 1.2, 3.0, 1.8) + 0.35 * cast(metal, 0, 0, 1.0), 0, 0.82) * inside
-    dark = np.where(inside > 0.5, lip, drop * (1 - body))
-    alpha = metal + (1 - metal) * dark
-    col = rgb * metal[..., None] + np.array([0.08, 0.07, 0.06]) * ((1 - metal) * dark)[..., None]
-    save("octagon", col / np.maximum(alpha, 1e-5)[..., None], alpha, quality=92)
+    bleed = cast(lit, 0, 0, 1.4)[..., None] * np.array([0.015, 0.035, 0.09])
+    face = np.clip(glass + bleed, 0, 1) * (1 - lit)[..., None]
+    drop = 1 - (1 - 0.60 * cast(body, 0.3, 1.0, 0.8)) * (1 - 0.32 * cast(body, 1.2, 4, 3)) * (1 - 0.14 * cast(body, 2, 8, 6))
+    spill = 0.36 * cast(body, 0, 0, 7.5)
+    around = 1 - (1 - drop) * (1 - spill)
+    tint = (np.array([0.13, 0.115, 0.10]) * (drop * (1 - spill))[..., None] + np.array([0.10, 0.34, 0.95]) * spill[..., None]) / np.maximum(around, 1e-5)[..., None]
+    alpha = body + (1 - body) * around
+    col = (face * body[..., None] + tint * ((1 - body) * around)[..., None]) / np.maximum(alpha, 1e-5)[..., None]
+    save("screen", col, alpha, quality=92)
 
 
 def brackets():
@@ -392,7 +382,7 @@ def led():
         save(name, np.clip(col, 0, 1), a, quality=95)
 
 
-STEPS = {f.__name__: f for f in (weave, brushed, plate, frame, shadow, octagon, brackets, screws, led)}
+STEPS = {f.__name__: f for f in (weave, brushed, plate, frame, shadow, screen, brackets, screws, led)}
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
