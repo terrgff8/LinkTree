@@ -54,10 +54,10 @@ function renderLinks(list) {
       a.rel = 'noopener noreferrer';
     }
 
-    const plate = item.highlight ? 'brass' : 'shell-' + (index % 4);
+    const plate = item.highlight ? 'brass' : 'carbon-' + (index % 8);
     a.style.setProperty('--shell', 'url("' + new URL('assets/mat/' + plate + '.webp', document.baseURI) + '")');
     a.style.setProperty('--shell-end', 'url("' + new URL('assets/mat/' + plate + '-end.webp', document.baseURI) + '")');
-    a.style.setProperty('--disc', (index * 3) % 4);
+    a.style.setProperty('--disc', index % 9);
 
     const skin = document.createElement('span');
     skin.className = 'link-card__skin';
