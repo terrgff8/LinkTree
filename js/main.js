@@ -1,7 +1,5 @@
 /* ==========================================================
-   渲染層：ICONS 表 + renderLinks() + GSAP CDN 失效防護
-   安全規則：使用者資料（label/sublabel）一律 textContent；
-   innerHTML 只用於本地信任的 ICONS 表。
+   外觀層：ICONS 表 + dressLinks() + GSAP CDN 失效防護
    ========================================================== */
 
 /* 自繪簡化線稿 icon（Feather/Lucide 風，非官方精確 logo） */
@@ -26,35 +24,9 @@ const ICONS = {
     '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8.5 11.5a4 4 0 0 0 6 .4l2-2a4 4 0 0 0-5.6-5.6L9.8 5.4"/><path d="M11.5 8.5a4 4 0 0 0-6-.4l-2 2a4 4 0 0 0 5.6 5.6l1.1-1.1"/></svg>'
 };
 
-function renderLinks(list) {
-  const ul = document.getElementById('link-list');
-  if (!ul) return;
-
-  list.forEach(function (item, index) {
-    if (!item || !item.url) {
-      console.warn('[links] 跳過缺少 url 的項目:', item);
-      return;
-    }
-    // 渲染邊界防禦：只允許 http(s) / mailto / tel，擋 javascript: 等危險 scheme
-    if (!/^(https?:|mailto:|tel:)/i.test(item.url)) {
-      console.warn('[links] 跳過不允許的 URL scheme:', item.url);
-      return;
-    }
-
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.className = 'link-card' + (item.highlight ? ' is-highlight' : '');
-    a.href = item.url;
-    a.setAttribute('data-anim', 'link');
-
-    // mailto: / tel: 不開新分頁
-    const isDirect = /^(mailto:|tel:)/i.test(item.url);
-    if (!isDirect) {
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-    }
-
-    const plate = item.highlight ? 'brass' : 'carbon-' + (index % 8);
+function dressLinks() {
+  document.querySelectorAll('#link-list .link-card').forEach(function (a, index) {
+    const plate = a.classList.contains('is-highlight') ? 'brass' : 'carbon-' + (index % 8);
     a.style.setProperty('--shell', 'url("' + new URL('assets/mat/' + plate + '.webp', document.baseURI) + '")');
     a.style.setProperty('--shell-end', 'url("' + new URL('assets/mat/' + plate + '-end.webp', document.baseURI) + '")');
     a.style.setProperty('--disc', index % 9);
@@ -64,30 +36,11 @@ function renderLinks(list) {
     skin.setAttribute('aria-hidden', 'true');
     skin.appendChild(document.createElement('i'));
 
-    const iconSpan = document.createElement('span');
-    iconSpan.className = 'link-card__icon';
-    iconSpan.innerHTML = ICONS[item.icon] || ICONS.link; // 只注入信任的本地 SVG
+    const icon = document.createElement('span');
+    icon.className = 'link-card__icon';
+    icon.innerHTML = ICONS[a.dataset.icon] || ICONS.link;
 
-    const textDiv = document.createElement('div');
-    textDiv.className = 'link-card__text';
-
-    const labelSpan = document.createElement('span');
-    labelSpan.className = 'link-card__label';
-    labelSpan.textContent = item.label || item.url;
-    textDiv.appendChild(labelSpan);
-
-    if (item.sublabel) {
-      const subSpan = document.createElement('span');
-      subSpan.className = 'link-card__sublabel';
-      subSpan.textContent = item.sublabel;
-      textDiv.appendChild(subSpan);
-    }
-
-    a.appendChild(skin);
-    a.appendChild(iconSpan);
-    a.appendChild(textDiv);
-    li.appendChild(a);
-    ul.appendChild(li);
+    a.prepend(skin, icon);
   });
 }
 
@@ -108,7 +61,7 @@ function renderLinks(list) {
   }
 })();
 
-renderLinks(LINKS);
+dressLinks();
 
 /* 頭像快取破壞：每小時換一次查詢串，後台換圖後最慢一小時全端更新 */
 (function () {

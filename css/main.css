@@ -428,14 +428,6 @@ a:focus-visible {
 }
 .skip-link:focus { left: 12px; top: 48px; }
 
-.noscript-note {
-  padding: 16px;
-  border: 1px solid var(--c-gold);
-  color: var(--c-grey);
-  font-size: 0.85rem;
-  text-align: center;
-}
-
 /* ---------- 側註記軌（桌機限定） ---------- */
 .rail { display: none; }
 
