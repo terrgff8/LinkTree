@@ -25,22 +25,23 @@ Fine-grained tokens）。撤銷後舊檔就只是一坨廢字串。
 
 ## 新增／修改連結
 
-編輯 **`js/links.js`**。複製一個物件、改內容、存檔即可：
+編輯 **`index.html`** 的 `#link-list`。連結直接寫在 HTML，搜尋引擎不跑 JS 也讀得到；`js/main.js` 只補上外殼與圖示。複製一段 `<li>`、改內容、存檔即可：
 
-```js
-{
-  label: "GITHUB",              // 必填，會渲染成全大寫
-  sublabel: "code & projects",  // 選填，按鈕下方小字
-  url: "https://github.com/terrgff8",  // 必填
-  icon: "github",               // 選填：github / x / instagram / youtube /
-                                //       mail / line / globe / file / link
-  highlight: false              // true = 金底強調款（最多一個）
-}
+```html
+<li>
+  <a class="link-card" data-icon="github" href="https://github.com/terrgff8" target="_blank" rel="noopener">
+    <span class="link-card__text">
+      <span class="link-card__label">GITHUB</span>
+      <span class="link-card__sublabel">code &amp; projects</span>
+    </span>
+  </a>
+</li>
 ```
 
-- 缺 `url` 的項目會被跳過（console 有警告）
-- `icon` 打錯或留空自動用預設鏈結圖示
-- `mailto:` / `tel:` 連結不會開新分頁
+- `data-icon` 可用 github / x / instagram / youtube / mail / line / globe / file / link，打錯或留空用預設鏈結圖示
+- 金底強調款：class 寫成 `link-card is-highlight`（最多一個）
+- `mailto:` / `tel:` 連結不要加 `target`
+- `js/links.js` 已停用（頁面不再載入），改它不會生效
 
 ## 材質
 
