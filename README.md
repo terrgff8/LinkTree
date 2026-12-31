@@ -41,7 +41,6 @@ Fine-grained tokens）。撤銷後舊檔就只是一坨廢字串。
 - `data-icon` 可用 github / x / instagram / youtube / mail / line / globe / file / link，打錯或留空用預設鏈結圖示
 - 金底強調款：class 寫成 `link-card is-highlight`（最多一個）
 - `mailto:` / `tel:` 連結不要加 `target`
-- `js/links.js` 已停用（頁面不再載入），改它不會生效
 
 ## 材質
 
