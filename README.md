@@ -4,7 +4,7 @@
 舊網址：https://terrgff8.github.io/LinkTree/ （GitHub Pages，照常運作；路徑大小寫敏感）
 
 Linktree 式個人名片＋落地頁。純靜態 HTML/CSS/JS，無框架、無建置步驟。
-視覺：Ludens（Kojima Productions）工程美學 — 鈦白 65 / 碳黑 25 / 工業金 10 / 氧氣藍 2。
+視覺：參考 SpaceX 官網（2026-12 版）的版面語言 — 純黑底、滿版影像、白色實心按鈕、細線清單。影像全部是自己的貓照與網站截圖，火星由程式算出，沒有使用 SpaceX 的圖片、字型檔或標誌。
 
 ## 維護方式
 
@@ -23,58 +23,36 @@ Linktree 式個人名片＋落地頁。純靜態 HTML/CSS/JS，無框架、無�
 到 GitHub 把那把 PAT **Revoke**（Settings → Developer settings → Personal access tokens →
 Fine-grained tokens）。撤銷後舊檔就只是一坨廢字串。
 
-## 新增／修改連結
+## 新增／修改內容
 
-編輯 **`index.html`** 的 `#link-list`。連結直接寫在 HTML，搜尋引擎不跑 JS 也讀得到；`js/main.js` 只補上外殼與圖示。複製一段 `<li>`、改內容、存檔即可：
+文字與連結全部直接寫在 **`index.html`**，沒有 JS 會覆寫。
 
-```html
-<li>
-  <a class="link-card" data-icon="github" href="https://github.com/terrgff8" target="_blank" rel="noopener">
-    <span class="link-card__text">
-      <span class="link-card__label">GITHUB</span>
-      <span class="link-card__sublabel">code &amp; projects</span>
-    </span>
-  </a>
-</li>
-```
-
-- `data-icon` 可用 github / x / instagram / youtube / mail / line / globe / file / link，打錯或留空用預設鏈結圖示
-- 金底強調款：class 寫成 `link-card is-highlight`（最多一個）
+- 大圖區塊：`<section class="scene">`，桌機文字預設在左，加 `scene--right` 放右邊
+- 清單：`.manifest` 裡的 `<li><a class="row">…</a></li>`，複製一段改內容即可
+- Instagram、Email、LINE 在首屏小方塊與底部清單各有一份，要一起改
 - `mailto:` / `tel:` 連結不要加 `target`
 
-## 材質
+**改了中文字之後要重切字型**，否則新字會變成系統字型：
 
-參考 Ludens 實體裝甲：白漆硬殼底板、滲墨板縫、沉頭螺絲、碳纖維按鈕（2×2 斜紋）、做舊黃銅圖示圓盤、消光黑橡膠頂欄。`assets/mat/` 的貼圖全由 `materials/render.py` 算出來（需要 Python 的 numpy、scipy、Pillow，字型用 Windows 內建 Bahnschrift）。
+```
+python render/font.py
+```
 
-- 全部重算：`python materials/render.py`（約 1 分鐘）；只算一種：`python materials/render.py discs`
-- 底板分三塊：`MIDDLE`、`LEFT`、`RIGHT`，板縫、凹槽、螺絲、條碼都列在裡面，每一片裝甲形狀都不同，不要用重複鋪貼；座標原點是第一張連結卡的正上方中央
-- 手機載 `hull-narrow`（同一張圖的中央 480px），桌機載 `hull`，寬過 1440px 再加 `hull-left`、`hull-right`
-- `js/light.js` 把底板對齊連結區，並讓黃銅卡的反光跟著捲動移動
-- 頭像是黑玻璃顯示螢幕（`screen` 貼圖＋CSS 像素格），不要加金屬框
+需要 Python 的 fontTools；字型來源預設是 `../ig-posts/fonts/src/LINESeedTW_TTF_Rg.ttf`（LINE Seed TW，SIL OFL 1.1），也可以把路徑當參數傳入。LINE Seed 沒有「・」，該字固定用系統字型。
+
+## 影像
+
+`assets/scenes/` 由 `render/scenes.py` 產生（需要 numpy、scipy、Pillow）。`-m` 給直式畫面，`-d` 給橫式畫面。
+
+- 全部重算：`python render/scenes.py`；只算一種：`python render/scenes.py hero`（另有 adoption、shop、sites、thumbs）
+- 原圖與去背遮罩放在 `render/src/`，只留在本機，不進版控也不部署
+- 首頁是蛋餅，找家區是皮諾可，商城區是暮暮
 
 ## 動效
 
-- 連結卡開場從左右隨機一側水平飛入（`js/motion.js` 的 `cardFlyInVars()`：0.36s、`expo.out`、間隔 0.035s）
-- 全站**無音效**
-- `prefers-reduced-motion: reduce` 時動畫全部關閉
-
-### 已移除：音效與「首次手勢重播」
-
-原本有 `js/audio.js` + `assets/whoosh.mp3`，並在首次使用者手勢時解鎖音訊、帶著風切音重播一次卡片飛入。
-
-該設計有嚴重副作用：使用者**第一次點連結**時，`pointerdown` 觸發重播，`gsap.from()` 會在按下的當下把卡片瞬間移出畫面，`click` 因此不成立 —— 表現為「第一下沒反應，要點第二下」。2026-07-31 連同音效整組移除。
-
-## 換文案／頭像
-
-編輯 **`js/profile.js`**：
-- `name` — 姓名（也會套進分頁標題與頁尾版權）
-- `tagline` — 標語
-- `bio` — 簡介（`
-` 換行）
-- `initial` — 頭像缺圖時的姓名縮寫
-
-不要改 `index.html` 裡的 `.name` / `.tagline` / `.bio`：`js/main.js` 載入後會用 `PROFILE`
-覆寫這三個元素，改了也會被蓋掉。
+- 首屏進場與捲動淡入都是 CSS，`js/main.js` 只負責在區塊進入畫面時切換 class
+- JS 沒載入時內容照常顯示；`prefers-reduced-motion: reduce` 時全部關閉
+- 全站無音效
 
 頭像檔：直接換掉 `assets/avatar.jpg`。
 
