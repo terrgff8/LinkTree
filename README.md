@@ -4,7 +4,7 @@
 舊網址：https://terrgff8.github.io/LinkTree/ （GitHub Pages，照常運作；路徑大小寫敏感）
 
 Linktree 式個人名片＋落地頁。純靜態 HTML/CSS/JS，無框架、無建置步驟。
-視覺：Ludens（Kojima Productions）工程美學 — 鈦白 65 / 碳黑 25 / 工業金 10 / 氧氣藍 2。
+視覺：SpaceX 官網的美術語言（黑、白、冷灰；細工程字＋等寬字標籤；2px 直角），加上實體材質。只用風格，不放太空題材。
 
 ## 維護方式
 
@@ -25,7 +25,7 @@ Fine-grained tokens）。撤銷後舊檔就只是一坨廢字串。
 
 ## 新增／修改連結
 
-編輯 **`index.html`** 的 `#link-list`。連結直接寫在 HTML，搜尋引擎不跑 JS 也讀得到；`js/main.js` 只補上外殼與圖示。複製一段 `<li>`、改內容、存檔即可：
+編輯 **`index.html`** 的 `#link-list`。連結直接寫在 HTML，搜尋引擎不跑 JS 也讀得到；`js/main.js` 只補上圖示。複製一段 `<li>`、改內容、存檔即可：
 
 ```html
 <li>
@@ -39,18 +39,38 @@ Fine-grained tokens）。撤銷後舊檔就只是一坨廢字串。
 ```
 
 - `data-icon` 可用 github / x / instagram / youtube / mail / line / globe / file / link，打錯或留空用預設鏈結圖示
-- 金底強調款：class 寫成 `link-card is-highlight`（最多一個）
+- 白底強調款：class 寫成 `link-card is-highlight`（最多一個）
 - `mailto:` / `tel:` 連結不要加 `target`
+
+## 排版：一個螢幕看完全部項目
+
+硬規格：不捲動就要看到全部連結，含 IG 內建瀏覽器（約 390×664）與小手機（320×520）。
+
+- 10 個連結排成 5 列：第 1 個整列、第 2～3 個兩欄、第 4 個整列、第 5～7 個三欄、第 8～10 個三欄。欄位由 `css/main.css` 的 `#link-list li:nth-child()` 決定，增減連結時要一起調整
+- 前 4 個不顯示圖示，第 5 個起圖示在上、文字在下
+- 列高與字級跟著螢幕高度縮放，數值在 `css/tokens.css`（`--bar`、`--pair`、`--tile`）
+- 三欄格子的名稱最多約 7 個中文字，再長會超出
 
 ## 材質
 
-參考 Ludens 實體裝甲：白漆硬殼底板、滲墨板縫、沉頭螺絲、碳纖維按鈕（2×2 斜紋）、做舊黃銅圖示圓盤、消光黑橡膠頂欄。`assets/mat/` 的貼圖全由 `materials/render.py` 算出來（需要 Python 的 numpy、scipy、Pillow，字型用 Windows 內建 Bahnschrift）。
+`assets/surface/` 的兩張貼圖由 `render/surface.py` 算出來（需要 numpy、scipy、Pillow）：
 
-- 全部重算：`python materials/render.py`（約 1 分鐘）；只算一種：`python materials/render.py discs`
-- 底板分三塊：`MIDDLE`、`LEFT`、`RIGHT`，板縫、凹槽、螺絲、條碼都列在裡面，每一片裝甲形狀都不同，不要用重複鋪貼；座標原點是第一張連結卡的正上方中央
-- 手機載 `hull-narrow`（同一張圖的中央 480px），桌機載 `hull`，寬過 1440px 再加 `hull-left`、`hull-right`
-- `js/light.js` 把底板對齊連結區，並讓黃銅卡的反光跟著捲動移動
-- 頭像是黑玻璃顯示螢幕（`screen` 貼圖＋CSS 像素格），不要加金屬框
+- `layup`：背景。七層黑色單向纖維薄片交疊，每層方向不同，左上主光、右下補光，薄片邊緣有受光與落影
+- `blasted`：方框表面的噴砂顆粒，可無縫拼貼；每個方框取不同位置，避免看出重複。白色方框用同一張貼圖疊白
+
+重算：`python render/surface.py`，只算一張就加名稱，例如 `python render/surface.py layup`。方框的倒角與落影在 `css/main.css` 的 `.link-card::before`。
+
+## 字型
+
+中文 LINE Seed TW（SIL OFL 1.1，只切用到的字）、英數 Barlow、標籤 Roboto Mono。
+
+**改了中文字之後要重切字型**，否則新字會變成系統字型：
+
+```
+python render/font.py
+```
+
+需要 Python 的 fontTools；字型來源預設是 `../ig-posts/fonts/src/LINESeedTW_TTF_Rg.ttf`，也可以把路徑當參數傳入。LINE Seed 沒有「・」，該字固定用系統字型。
 
 ## 動效
 

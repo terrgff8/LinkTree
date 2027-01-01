@@ -2,59 +2,28 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1A1A1B">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08080a">
   <meta name="description" content="吉貓王 — 台南在地貓咪中途。Links and contact.">
   <title>吉貓王 — PERSONAL UNIT</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/seed.woff" crossorigin>
 
-  <style>html{background:#EDEEEC}</style>
+  <style>html{background:#08080a}</style>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
   <a class="skip-link" href="#links">SKIP TO LINKS</a>
 
-  <!-- 固定裝飾層 -->
-  <div class="layer-grid" aria-hidden="true"></div>
-  <div class="layer-scanline" aria-hidden="true"></div>
-  <div class="hud-corners" aria-hidden="true">
-    <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
-  </div>
-
-  <header class="hud-bar">
-    <span class="hud-bar__id">SYS.ID // PERSONAL UNIT</span>
-    <span class="hud-bar__status"><span class="led"></span>ONLINE</span>
-  </header>
-
-  <span class="rail rail--left" aria-hidden="true">PERSONAL UNIT // EVA-CLASS INTERFACE</span>
-  <span class="rail rail--right" aria-hidden="true">SYSTEM ACTIVE // REV 1.0</span>
-
   <main class="card-column">
     <section id="identity">
-      <div class="avatar-mount">
-      <img class="avatar-frame avatar-frame--img" src="assets/avatar.jpg" alt="頭像"
-           onerror="this.remove()"
-           onload="var f=document.querySelector('.avatar-frame--fallback'); if(f) f.style.display='none';">
-      <svg class="avatar-frame avatar-frame--fallback" viewBox="0 0 132 132" role="img" aria-label="頭像佔位圖">
-        <!-- 八角外框 -->
-        <polygon points="24,4 108,4 128,24 128,108 108,128 24,128 4,108 4,24"
-                 fill="#1A1A1B"/>
-        <polygon points="30,12 102,12 120,30 120,102 102,120 30,120 12,102 12,30"
-                 fill="none" stroke="#4A4A4A" stroke-width="0.75" stroke-dasharray="4 3"/>
-        <!-- 姓名縮寫 -->
-        <text x="66" y="79" text-anchor="middle" font-family="Jost, 'Century Gothic', sans-serif"
-              font-size="40" font-weight="600" fill="#F2F2F2">吉</text>
-        <!-- 氧氣藍 LED -->
-        <rect x="62" y="112" width="8" height="3" fill="#00E5FF"/>
-      </svg>
-      <span class="avatar-pixels" aria-hidden="true"></span>
-      </div>
-      <h1 class="name">吉貓王</h1>
+      <img class="avatar" src="assets/avatar.jpg" alt="頭像" width="132" height="132">
       <p class="tagline">Porter / Builder / Creator</p>
+      <h1 class="name">吉貓王</h1>
       <p class="bio">台南在地貓咪中途</p>
     </section>
 
@@ -81,7 +50,7 @@
             <a class="link-card" data-icon="link" href="https://shop.meowislandstay.com/" target="_blank" rel="noopener">
               <span class="link-card__text">
                 <span class="link-card__label">貓驛選物</span>
-                <span class="link-card__sublabel">貓咪用品線上商城</span>
+                <span class="link-card__sublabel">貓咪中途線上商城<br>所有營收用於照顧浪貓</span>
               </span>
             </a>
           </li>
@@ -146,7 +115,6 @@
     </section>
 
     <footer id="spec">
-      <hr class="gold-rule">
       <p class="spec-notes">REV 1.0 / BUILT 2026 / NO TRACKING</p>
       <p class="copyright">© 2026 吉貓王</p>
     </footer>
@@ -155,7 +123,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="js/profile.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/light.js"></script>
   <script src="js/motion.js"></script>
 </body>
 </html>

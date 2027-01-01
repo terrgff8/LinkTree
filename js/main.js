@@ -25,22 +25,11 @@ const ICONS = {
 };
 
 function dressLinks() {
-  document.querySelectorAll('#link-list .link-card').forEach(function (a, index) {
-    const plate = a.classList.contains('is-highlight') ? 'brass' : 'carbon-' + (index % 8);
-    a.style.setProperty('--shell', 'url("' + new URL('assets/mat/' + plate + '.webp', document.baseURI) + '")');
-    a.style.setProperty('--shell-end', 'url("' + new URL('assets/mat/' + plate + '-end.webp', document.baseURI) + '")');
-    a.style.setProperty('--disc', index % 9);
-
-    const skin = document.createElement('span');
-    skin.className = 'link-card__skin';
-    skin.setAttribute('aria-hidden', 'true');
-    skin.appendChild(document.createElement('i'));
-
+  document.querySelectorAll('#link-list .link-card').forEach(function (a) {
     const icon = document.createElement('span');
     icon.className = 'link-card__icon';
     icon.innerHTML = ICONS[a.dataset.icon] || ICONS.link;
-
-    a.prepend(skin, icon);
+    a.prepend(icon);
   });
 }
 
@@ -54,7 +43,6 @@ function dressLinks() {
   setText('.name', PROFILE.name);
   setText('.tagline', PROFILE.tagline);
   setText('.bio', PROFILE.bio);
-  setText('.avatar-frame--fallback text', PROFILE.initial);
   if (PROFILE.name) {
     document.title = PROFILE.name + ' — PERSONAL UNIT';
     setText('.copyright', '© 2026 ' + PROFILE.name);
@@ -65,7 +53,7 @@ dressLinks();
 
 /* 頭像快取破壞：每小時換一次查詢串，後台換圖後最慢一小時全端更新 */
 (function () {
-  const avatarImg = document.querySelector('.avatar-frame--img');
+  const avatarImg = document.querySelector('.avatar');
   if (avatarImg) avatarImg.src = 'assets/avatar.jpg?v=' + Math.floor(Date.now() / 36e5);
 })();
 
