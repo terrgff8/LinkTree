@@ -4,7 +4,7 @@
    GSAP 沒載入 → 直接 return，頁面是完整靜態頁。
    單一 gsap.matchMedia() 實例、三次 mm.add()：
      A: prefers-reduced-motion → 不註冊任何動畫
-     B: 允許動效的所有裝置（含手機）→ 開機序列 + 待機掃描線
+     B: 允許動效的所有裝置（含手機）→ 開場序列
      C: 桌機（pointer:fine + >=768px）→ 磁吸 + 頭像傾斜
    ========================================================== */
 (function () {
@@ -37,55 +37,15 @@
 
   /* ---- Context B：基準動效（含手機） ---- */
   mm.add('(prefers-reduced-motion: no-preference)', function () {
-    // 開機序列（~1.6s，HUD 通電感）
-    const boot = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    const boot = gsap.timeline({ defaults: { ease: 'expo.out' } });
 
     boot
-      // 外框自己畫出來
-      .from('.hud-bar', { scaleX: 0, duration: 0.5 })
-      .from('.hud-corners span', { scale: 0, duration: 0.4, stagger: 0.05 }, 0.15)
-      // 掃描線快速掃過，時間點對準頭像顯影
-      .fromTo('.layer-scanline',
-        { y: -160 },
-        { y: function () { return window.innerHeight + 160; }, duration: 0.5, ease: 'power1.inOut' },
-        0.25)
-      // 頭像顯影（不動 clip-path — img 版頭像有八角 polygon，混插值會跳）
-      .from('.avatar-mount', {
-        autoAlpha: 0,
-        scale: 1.06,
-        duration: 0.6
-      }, 0.35)
-      .from('.avatar-frame', {
-        keyframes: [
-          { opacity: 0, duration: 0 },
-          { opacity: 0, duration: 0.45 },
-          { opacity: 0.85, duration: 0.05 },
-          { opacity: 0.15, duration: 0.08 },
-          { opacity: 1, duration: 0.22 }
-        ]
-      }, 0.35)
-      // 姓名 / tagline（字距固定在 CSS，只動 opacity）
-      .from('.name', { y: 12, autoAlpha: 0, duration: 0.45 }, 0.6)
-      .from('.tagline', { autoAlpha: 0, duration: 0.4 }, 0.75)
-      .from('.bio', { y: 8, autoAlpha: 0, duration: 0.4 }, 0.85)
-      // 連結按鈕：一張張從螢幕左邊界外飛入就定位
-      // x 用函式算，讓每張卡不管在哪都退到自己右緣出畫面為止
-      .from('.link-card', cardFlyInVars(), 0.9)
-      // 微註記閃爍進場
-      .from('.hud-bar__id, .hud-bar__status, #spec', {
-        keyframes: [
-          { opacity: 0, duration: 0 },
-          { opacity: 1, duration: 0.06 },
-          { opacity: 0.3, duration: 0.06 },
-          { opacity: 1, duration: 0.1 }
-        ]
-      }, 1.1);
-
-    // 待機掃描線：每 7 秒低調掃一次
-    const idle = gsap.timeline({ repeat: -1, repeatDelay: 7, delay: 4 });
-    idle.fromTo('.layer-scanline',
-      { y: -160, opacity: 0.5 },
-      { y: function () { return window.innerHeight + 160; }, duration: 2.4, ease: 'none' });
+      .from('.avatar', { autoAlpha: 0, duration: 0.6 }, 0)
+      .from('.tagline', { y: 12, autoAlpha: 0, duration: 0.58 }, 0.08)
+      .from('.name', { y: 20, autoAlpha: 0, duration: 0.58 }, 0.14)
+      .from('.bio', { y: 12, autoAlpha: 0, duration: 0.58 }, 0.22)
+      .from('.link-card', cardFlyInVars(), 0.3)
+      .from('#spec', { autoAlpha: 0, duration: 0.58 }, 0.8);
 
     /* 這裡原本掛了一組全域 pointerdown/touchstart 監聽，
        在首次手勢時解鎖音訊並「帶著音效重播一次卡片飛入」。
@@ -95,7 +55,6 @@
 
     return function () {
       boot.kill();
-      idle.kill();
     };
   });
 
@@ -129,7 +88,7 @@
     });
 
     // 頭像指標傾斜 ±3deg
-    const avatar = document.querySelector('.avatar-mount');
+    const avatar = document.querySelector('.avatar');
     if (avatar) {
       const rxTo = gsap.quickTo(avatar, 'rotationX', { duration: 0.4, ease: 'power2' });
       const ryTo = gsap.quickTo(avatar, 'rotationY', { duration: 0.4, ease: 'power2' });

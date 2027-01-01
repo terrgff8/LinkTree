@@ -1,44 +1,44 @@
-/* ==========================================================
-   Ludens 設計 tokens — 65-25-10-2 法則
-   白65% 黑25% 金10% 藍2%（藍只給 LED／掃描線／focus，別處禁用）
-   ========================================================== */
+@font-face {
+  font-family: Seed;
+  src: url("../assets/fonts/seed.woff") format("woff");
+  font-display: swap;
+}
+
 :root {
-  /* 色彩 */
-  --c-white: #F2F2F2;  /* Titanium White — 頁面底色（65%） */
-  --c-black: #1A1A1B;  /* Carbon Black — 面板、按鈕、header（25%） */
-  --c-gold:  #C5A059;  /* Industrial Gold — 邊框、螺絲、規線（10%） */
-  --c-blue:  #00E5FF;  /* Oxygen Blue — LED、掃描線、focus ring（2%） */
-  --c-grey:  #4A4A4A;  /* Steel Grey — 格線、白底次要文字 */
-  --c-ink: #161617;
-  --c-shell: #EDEEEC;
+  --black: #000;
+  --white: #fff;
+  --frost: rgb(240 240 250);
+  --body: rgb(237 237 238 / .94);
+  --quiet: rgb(255 255 255 / .74);
+  --plate: rgb(255 255 255 / .14);
+  --plate-low: rgb(255 255 255 / .09);
+  --plate-lit: rgb(255 255 255 / .28);
 
-  /* 字體 */
-  --font-display: 'Jost', 'Futura', 'Century Gothic', 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', 'Consolas', monospace;
+  --sans: Barlow, Seed, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --mono: "Roboto Mono", Consolas, monospace;
 
-  /* 字級 */
-  --fs-name: clamp(2rem, 9vw, 3.25rem);
-  --fs-tag: clamp(0.7rem, 2.5vw, 0.85rem);
-  --fs-body: 1rem;
-  --fs-micro: 0.625rem;
+  --radius: 2px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
 
-  /* 字距 */
-  --ls-tag: 0.45em;
-  --ls-caps: 0.12em;
-  --ls-micro: 0.2em;
+  --edge: 20px;
+  --gap: clamp(6px, 1.2svh, 10px);
+  --bar: clamp(44px, 8.4svh, 80px);
+  --pair: clamp(46px, 8.8svh, 86px);
+  --tile: clamp(62px, 11.2svh, 108px);
+}
 
-  /* 間距 */
-  --sp-1: 8px;
-  --sp-2: 14px;
-  --sp-3: 22px;
-  --sp-4: 40px;
+@media (min-aspect-ratio: 1/1) {
+  :root {
+    --bar: clamp(44px, 9.6svh, 100px);
+    --pair: clamp(46px, 10.2svh, 108px);
+    --tile: clamp(62px, 13.6svh, 140px);
+  }
+}
 
-  /* z-index 層 */
-  --z-grid: 0;
-  --z-rail: 5;
-  --z-card: 10;
-  --z-hud-bar: 20;
-  --z-corners: 30;
-  --z-scanline: 40;
-  --z-skip: 100;
+@media (min-width: 700px) and (max-aspect-ratio: 999/1000) {
+  :root {
+    --bar: clamp(56px, 8.6svh, 120px);
+    --pair: clamp(58px, 9svh, 124px);
+    --tile: clamp(72px, 11.4svh, 150px);
+  }
 }

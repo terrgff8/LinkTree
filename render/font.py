@@ -1,4 +1,3 @@
-import re
 import sys
 from pathlib import Path
 
@@ -9,7 +8,7 @@ ROOT = Path(__file__).parent.parent
 SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / 'ig-posts' / 'fonts' / 'src' / 'LINESeedTW_TTF_Rg.ttf'
 TARGET = ROOT / 'assets' / 'fonts' / 'seed.woff'
 
-text = re.sub(r'<[^>]+>', '', (ROOT / 'index.html').read_text(encoding='utf-8'))
+text = ''.join((ROOT / f).read_text(encoding='utf-8') for f in ('index.html', 'js/profile.js'))
 chars = {ord(c) for c in text if ord(c) > 0x2000}
 font = TTFont(SOURCE)
 missing = ''.join(chr(c) for c in sorted(chars - set(font.getBestCmap())))
