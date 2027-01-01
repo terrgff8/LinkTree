@@ -5,14 +5,11 @@
 }
 
 :root {
-  --black: #000;
+  --black: #08080a;
   --white: #fff;
   --frost: rgb(240 240 250);
   --body: rgb(237 237 238 / .94);
-  --quiet: rgb(255 255 255 / .74);
-  --plate: rgb(255 255 255 / .14);
-  --plate-low: rgb(255 255 255 / .09);
-  --plate-lit: rgb(255 255 255 / .28);
+  --quiet: rgb(255 255 255 / .84);
 
   --sans: Barlow, Seed, "PingFang TC", "Microsoft JhengHei", sans-serif;
   --mono: "Roboto Mono", Consolas, monospace;
@@ -23,14 +20,14 @@
   --edge: 20px;
   --gap: clamp(6px, 1.2svh, 10px);
   --bar: clamp(44px, 8.4svh, 80px);
-  --pair: clamp(46px, 8.8svh, 86px);
+  --pair: clamp(58px, 9.6svh, 92px);
   --tile: clamp(62px, 11.2svh, 108px);
 }
 
 @media (min-aspect-ratio: 1/1) {
   :root {
     --bar: clamp(44px, 9.6svh, 100px);
-    --pair: clamp(46px, 10.2svh, 108px);
+    --pair: clamp(58px, 10.6svh, 110px);
     --tile: clamp(62px, 13.6svh, 140px);
   }
 }

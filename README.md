@@ -4,7 +4,7 @@
 舊網址：https://terrgff8.github.io/LinkTree/ （GitHub Pages，照常運作；路徑大小寫敏感）
 
 Linktree 式個人名片＋落地頁。純靜態 HTML/CSS/JS，無框架、無建置步驟。
-視覺：SpaceX 官網的美術語言 — 純黑、純白、冷灰；細工程字＋等寬字標籤；2px 直角；無陰影、無漸層、無裝飾。只用風格，不放太空題材。
+視覺：SpaceX 官網的美術語言（黑、白、冷灰；細工程字＋等寬字標籤；2px 直角），加上實體材質。只用風格，不放太空題材。
 
 ## 維護方式
 
@@ -50,6 +50,15 @@ Fine-grained tokens）。撤銷後舊檔就只是一坨廢字串。
 - 前 4 個不顯示圖示，第 5 個起圖示在上、文字在下
 - 列高與字級跟著螢幕高度縮放，數值在 `css/tokens.css`（`--bar`、`--pair`、`--tile`）
 - 三欄格子的名稱最多約 7 個中文字，再長會超出
+
+## 材質
+
+`assets/surface/` 的兩張貼圖由 `render/surface.py` 算出來（需要 numpy、scipy、Pillow）：
+
+- `layup`：背景。七層黑色單向纖維薄片交疊，每層方向不同，左上主光、右下補光，薄片邊緣有受光與落影
+- `blasted`：方框表面的噴砂顆粒，可無縫拼貼；每個方框取不同位置，避免看出重複。白色方框用同一張貼圖疊白
+
+重算：`python render/surface.py`，只算一張就加名稱，例如 `python render/surface.py layup`。方框的倒角與落影在 `css/main.css` 的 `.link-card::before`。
 
 ## 字型
 
